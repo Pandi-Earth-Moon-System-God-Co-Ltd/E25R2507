@@ -62,6 +62,14 @@ function drawCampNavigation(){
     navigationText('向'+direction+' · 约 '+info.distance+' 格',direction+' · '+info.distance+' tiles',direction+' · '+info.distance+' マス');
   txt(label,bx+6,by+14,{size:6,bold:true,color:'#c6e8df'});
 }
+function drawDungeonNavigation(){
+  if(panel||!G||!player||G.gameOver)return;
+  let line='';if(G.inCave)line=navigationText('出口 / F9 紧急撤离','Exit / F9 emergency exit','出口 / F9 緊急脱出');
+  else{const e=nearestDungeonEntrance();if(!e)return;const dx=e.x-player.x,dy=e.y-player.y,d=Math.round(Math.hypot(dx,dy)/TILE);const i=(Math.round(Math.atan2(dy,dx)/Math.PI*4)+8)%8;
+  const dirs=gameLanguage==='en'?['E','SE','S','SW','W','NW','N','NE']:gameLanguage==='ja'?['東','南東','南','南西','西','北西','北','北東']:['东','东南','南','西南','西','西北','北','东北'];
+  line=Math.hypot(dx,dy)<=TILE*4?navigationText('F 进入地牢','F Enter dungeon','F ダンジョンへ'):navigationText('地牢 '+dirs[i]+' · '+d+' 格','Dungeon '+dirs[i]+' · '+d+' tiles','地下 '+dirs[i]+' · '+d+' マス');}
+  const w=Math.max(85,ctx.measureText(line).width+12);R(W/2-w/2,42,w,12,'rgba(24,19,12,.82)');txt(line,W/2,45,{size:6,bold:true,color:'#ffd188',align:'center'});
+}
 function drawPerformanceMonitor(){
   if(!showPerformanceHud || panel || !G || G.gameOver)return;
   const stats=window.Pixel3D&&typeof Pixel3D.stats==='function'?Pixel3D.stats():{};

@@ -43,6 +43,7 @@ function updateTreeRegrowth(dt){
       if(Math.hypot(x-player.x,y-player.y)<100)continue;
       const terrain=getWorldTerrainIndex(Math.floor(x/TILE),Math.floor(y/TILE),'surface');
       if(terrain!==0&&terrain!==1)continue;
+      if(villageHouseBlocked(x,y,12))continue;
       if(trees.some(tree=>Math.hypot(tree.x-x,tree.y-y)<35)||
          rocks.some(rock=>Math.hypot(rock.x-x,rock.y-y)<18)||
          bushes.some(bush=>Math.hypot(bush.x-x,bush.y-y)<16)||
@@ -340,14 +341,14 @@ function updatePlayer(dt){
   mouse.wx=cursorWorld.x;
   mouse.wy=cursorWorld.y;
   if (mouse.active){
-    const dx = mouse.wx - p.x, dy = mouse.wy - (p.y - 10);
+    const dx = mouse.wx - p.x, dy = mouse.wy - (firstPerson?p.y:p.y - 10);
     const dl = Math.hypot(dx, dy) || 1;
     p.aimX = dx/dl; p.aimY = dy/dl;
   } else if (len > 0){
     p.aimX = mx; p.aimY = my;
   }
 
-  const accel = Math.min(1, dt * (len > 0 ? 20 : 24));
+  const accel = 1-Math.exp(-dt*(len>0?(firstPerson?24:20):30));
   p.vx += ((len > 0 ? mx * spd : 0) - p.vx) * accel;
   p.vy += ((len > 0 ? my * spd : 0) - p.vy) * accel;
   const wasInWater=isPlayerInWater(p.x,p.y);
@@ -474,6 +475,16 @@ function resolveCollisions(previousX,previousY){
     else if(!isDungeonBlocked(previousX,p.y,5))p.x=previousX;
     else {p.x=previousX;p.y=previousY;}
   }
+  if(villageHouseBlocked(p.x,p.y,5)){
+    if(!villageHouseBlocked(p.x,previousY,5)){p.y=previousY;p.vy=0;}
+    else if(!villageHouseBlocked(previousX,p.y,5)){p.x=previousX;p.vx=0;}
+    else {p.x=previousX;p.y=previousY;p.vx=0;p.vy=0;}
+  }
+  // Old saves may have been standing inside the new closed building footprint.
+  if(villageHouseBlocked(p.x,p.y,5)){
+    const h=villageHouses.find(h=>villageHouseContains(h,p.x,p.y,5));
+    if(h){const dx=p.x-h.x,dy=p.y-h.y,edge=TILE*VILLAGE_HOUSE_HALF+5.1;if(Math.abs(dx)>Math.abs(dy))p.x=h.x+Math.sign(dx||1)*edge;else p.y=h.y+Math.sign(dy||1)*edge;}
+  }
   const lists = [trees, rocks, bushes];
   for (const list of lists){
     for (const o of list){
@@ -514,7 +525,7 @@ function resolveCollisions(previousX,previousY){
 }
 
 function blockedByPlacedBlock(x, y, radius){
-  return isDungeonBlocked(x,y,radius)||placedBlocks.some(block => block.type!=='powerWire'&&
+  return villageHouseBlocked(x,y,radius)||isDungeonBlocked(x,y,radius)||placedBlocks.some(block => block.type!=='powerWire'&&
     Math.abs(x - block.x) < TILE/2 + radius &&
     Math.abs(y - block.y) < TILE/2 + radius
   ) || machines.some(machine=>
@@ -687,7 +698,7 @@ function updateEnemies(dt){
 
     e.atkCd -= dt;
     if (clear && ranged && d < 150 && d > 42 && e.atkCd <= 0 && !G.gameOver){
-      e.atkCd = (G.bloodMoon ? 1.65 : 2.35) * (enraged ? 0.5 : 1);
+      e.atkCd = (G.bloodMoon ? 1.65 : 2.35) * (enraged ? 0.5 : 1);e.visualAttackTime=G.time;
       const shotDx=target.x-e.x,shotDy=target.y-9-(e.y-12);
       const shotLen = Math.hypot(shotDx, shotDy) || 1;
       enemyShots.push({
@@ -695,7 +706,7 @@ function updateEnemies(dt){
         damage:e.damage, life:2.4, color:'#a9e77a'
       });
     } else if (clear && !ranged && d < 19 && e.atkCd <= 0 && !G.gameOver){
-      e.atkCd = e.type === 'runner' || e.type === 'stalker' ? 0.8 : 1.1;
+      e.atkCd = e.type === 'runner' || e.type === 'stalker' ? 0.8 : 1.1;e.visualAttackTime=G.time;
       if(target.pet)damagePet(target.pet,e.damage);
       else hurtPlayer(e.damage);
     }

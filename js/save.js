@@ -130,14 +130,14 @@ function validateSaveShape(s){
     throw new Error('年度首领数据无效');
   if(s.animals!==undefined&&(!Array.isArray(s.animals)||s.animals.some(animal=>
     !isRecord(animal)||!validCoordinate(animal.x,animal.y)||
-    !['chicken','sheep','boar','duck'].includes(animal.type)||
+    !['chicken','sheep','boar','duck','cow','horse','llama','pug','zebra'].includes(animal.type)||
     !Number.isFinite(animal.age)||animal.age<0||animal.age>1||
     !Number.isFinite(animal.hp)||animal.hp<=0||
     !Number.isFinite(animal.love)||animal.love<0||
     !Number.isFinite(animal.breedCooldown)||animal.breedCooldown<0)))
     throw new Error('动物数据无效');
   if(s.pets!==undefined&&(!Array.isArray(s.pets)||s.pets.length>3||s.pets.some(pet=>
-    !isRecord(pet)||!validCoordinate(pet.x,pet.y)||!['chicken','sheep','boar','duck'].includes(pet.type)||
+    !isRecord(pet)||!validCoordinate(pet.x,pet.y)||!['chicken','sheep','boar','duck','cow','horse','llama','pug','zebra'].includes(pet.type)||
     pet.tamed!==true||!['follow','stay'].includes(pet.mode)||
     !Number.isFinite(pet.age)||pet.age<0||pet.age>1||
     !Number.isFinite(pet.hp)||pet.hp<=0||
@@ -292,6 +292,7 @@ function prepareSaveData(rawState){
     s.player.equipment={helmet:null,chestplate:null,leggings:null,boots:null,...s.player.equipment};
   }
   if(!Number.isInteger(s.G.worldSeed))s.G.worldSeed=137;
+  if(s.G.dungeonLayout!==2)s.G.dungeonLayout=1;
   // 旧存档缺少标记属正常；异常或跨世界的标记应丢弃，而非阻止整个存档加载。
   if(!validCampMarker(s.G.campMarker,s.G))s.G.campMarker=null;
   if(!['surface','cave'].includes(s.G.worldLayer))
@@ -497,6 +498,10 @@ function loadGame(slot = 0){
     waterSources=s.waterSources;
     G.worldLayer=G.worldLayer|| (G.inCave?'cave':'surface');
     G.inCave=G.worldLayer==='cave';
+    if(!G.villageOrigin)G.villageOrigin=G.mapSnapshot&&G.mapSnapshot.spawn?{x:(G.mapSnapshot.spawn.x+.5)*TILE,y:(G.mapSnapshot.spawn.y+.5)*TILE}:{x:0,y:0};
+    if(!Number.isInteger(player.modelVariant))player.modelVariant=Math.abs(G.worldSeed||0)%4;
+    generateVillage();
+    if(G.worldLayer==='surface'&&villageHouseBlocked(player.x,player.y,5)){const h=villageHouses.find(h=>villageHouseContains(h,player.x,player.y,5));player.x=h.x+h.fx*2.5*TILE;player.y=h.y+h.fy*2.5*TILE;}
     const recoveredFromCave=rescueCaveOnLoad();
     loadedChunkKeys=new Set();
     updateWorldChunks();

@@ -123,6 +123,7 @@ function drawCompactHud(){
     const bossName=bs.finalBoss?'世界核心守护者':bs.annualBoss?'年度巨像':'巨像守卫';
     txt(bossName, 240, 38, { size:6, bold:true, color:bs.finalBoss?'#d9c8ff':'#ffd0d8', align:'center' });
   }
+  if(performance.now()>=hotbarNoticeUntil){
   R(115, 7, 195, 17, G.bloodMoon ? 'rgba(96,30,42,0.92)' : 'rgba(36,27,16,0.86)');
   R(115, 7, 195, 1, G.bloodMoon ? '#e85a72' : 'rgba(216,188,138,0.35)');
   R(115, 23, 195, 1, 'rgba(0,0,0,0.4)');
@@ -136,12 +137,10 @@ function drawCompactHud(){
   if(!panel && !G.gameOver) uiButtons.push({x:115, y:7, w:195, h:17, fn:() => {clearInput(); panel='growth';}});
   R(115, 25, 195, 2, 'rgba(20,29,28,0.8)');
   R(115, 25, Math.round(195*clamp(G.growth.xp/xpNeeded(G.growth.level),0,1)), 2, PAL.xpLight);
+  }
   const gun = player.weapon && ITEMS[player.weapon].firearm;
   const weaponText = player.toolId ? ITEMS[player.toolId].name : player.weapon ? ITEMS[player.weapon].name : '徒手';
-  R(4, 63, 108, 17, 'rgba(36,27,16,0.86)');
-  R(4, 63, 108, 1, 'rgba(216,188,138,0.35)');
-  R(4, 79, 108, 1, 'rgba(0,0,0,0.4)');
-  txt(weaponText + (gun ? ' · 箭 '+(inv.arrow||0) : ' · 距离 '+player.range), 8, 65, { size:6, bold:true, color:'#e7dcc0' });
+  if(gun)txt('箭 '+(inv.arrow||0),8,65,{size:6,color:'#e7dcc0'});
   const labels = {regen:'再生', power:'力量', haste:'疾行'};
   const active = Object.keys(labels).filter(k => G.effects[k] > 0).map(k => labels[k] + Math.ceil(G.effects[k]) + 's');
   if(G.wardTime > 0) active.push('守护' + Math.ceil(G.wardTime) + 's');
@@ -242,7 +241,7 @@ function drawGuidePanel(){
       ['合成','C / Tab'],['装备进阶','T'],['快速进食','H'],['洞穴 / 进食','F'],
       ['放置火把','Q'],['保存游戏','K'],['暂停 / 继续','P / Esc'],['小地图','M'],
       ['营地标记','Shift+M 设营地，Alt+M 清除，M 显示地图'],['性能监测','F7 显示 FPS / 区块 / 绘制调用'],
-      ['帮助中心','J / F1'],['人物外观','O'],['技能树','N'],
+      ['帮助中心','J / F1'],['技能树','N'],
       ['成长强化','B / 1–8'],['成就','G'],['技能','Z X V Y U'],
       ['游戏创作中心','F2'],['输入锁定','F6（屏蔽浏览器右键与快捷键）'],['重新开始（需确认）','暂停 / 结束时按 R'],
     ],
@@ -253,7 +252,7 @@ function drawGuidePanel(){
       ['合成界面','工作台 3×3 / 背包 2×2；右侧配方手册可一键摆放材料。'],
       ['3D视角','点击游戏画面锁定鼠标并转动视角；中键拖动也可旋转，Shift + 滚轮缩放。空格跳跃。'],
       ['鼠标滚轮','切换快捷栏；合成界面中可滚动配方列表。'],
-      ['暂停菜单','继续、重开、存档读档、人物外观或创作中心。'],
+      ['暂停菜单','继续、重开、存档读档或创作中心。'],
       ['主菜单','继续、新世界、存档、语言、帮助和创作中心。'],
       ['河流','涉水会减速；手持空瓶右键河流可装水。'],
       ['机器','靠近已放置的机器交互，管理输入、产物与配方。'],
@@ -268,7 +267,7 @@ function drawGuidePanel(){
       ['存档 / 读档','管理自动档和 3 个手动槽，可保存或读取进度。'],
       ['备份按钮','对对应槽位导入或导出 JSON 存档备份。'],
       ['语言按钮','切换简体中文 / English（首页、存档页和帮助中心）。'],
-      ['暂停菜单','继续、重开、人物外观、创作中心、存档或返回主菜单。'],
+      ['暂停菜单','继续、重开、创作中心、存档或返回主菜单。'],
       ['装备进阶按钮','点击顶部装备进阶 / 日期信息可打开装备进阶面板。'],
       ['成长按钮','点击成长 / 经验条，或按 B 查看永久强化。'],
       ['技能槽','点击技能 HUD 打开技能树，再点击槽位选择快捷技能。'],

@@ -23,6 +23,7 @@ const MAP_TERRAIN = [
   {id:'desert',name:'沙地',color:'#c6a567'},
   {id:'snow',name:'雪地',color:'#c3d0c8'},
   {id:'caveWall',name:'地下岩壁',color:'#25252d'},
+  {id:'villageRoad',name:'村庄石板路',color:'#b4a693'},
 ];
 const MAP_OBJECTS = [
   {id:'tree',name:'树木'},
@@ -129,7 +130,7 @@ const ITEMS = {
   woodLeggings:{name:'木制护腿',icon:'armor',color:'#9b7555',color2:'#684b3e',kind:'armor',armorSlot:'leggings',def:0.1,desc:'基础腿部防具，受到伤害减少10%'},
   woodBoots:{name:'木制鞋子',icon:'armor',color:'#8e6549',color2:'#563f37',kind:'armor',armorSlot:'boots',def:0.06,desc:'基础脚部防具，受到伤害减少6%'},
   campfire: {name:'篝火',icon:'campfire',color:'#ffb45b',color2:'#766252',kind:'placeable',desc:'右键放置；手持木头添柴，手持生肉或瓶装河水右键烹煮；照明、取暖、休息'},
-  torch:     { name:'火把',  icon:'torch', color:'#eeba77', color2:'#865161', kind:'placeable', desc:'按 Q 放置，照亮夜晚' },
+  torch:     { name:'火把',  icon:'torch', color:'#eeba77', color2:'#865161', kind:'placeable', desc:'手持照明，按 Q 放置' },
   woodBlock: { name:'木方块',icon:'block', color:'#ba7c54', color2:'#865161', kind:'placeable', desc:'右键放置，可再挖回' },
   stoneBlock:{ name:'石方块',icon:'block', color:'#818b83', color2:'#545959', kind:'placeable', desc:'坚固的建筑方块' },
 };

@@ -102,14 +102,16 @@ canvas.addEventListener('mousemove', e => {
 /* 锁定鼠标后，第一人称与第三人称都使用相对移动控制视角。 */
 document.addEventListener('mousemove', e => {
   if (document.pointerLockElement !== canvas || panel || !window.Pixel3D || !Pixel3D.active()) return;
+  if(ignoreLockedMove){ignoreLockedMove=false;return;}
   const dx = e.movementX || 0, dy = e.movementY || 0;
   if (firstPersonLocked() && typeof Pixel3D.look === 'function') Pixel3D.look(dx, dy);
   else if (typeof Pixel3D.orbitCamera === 'function') Pixel3D.orbitCamera(-dx * 0.0026, dy * 0.0022);
 });
 
-let lockGraceUntil = 0;   // 关面板后的宽限期，这段时间不自动弹暂停
+let lockGraceUntil = 0;
+let ignoreLockedMove=false;   // 关面板后的宽限期，这段时间不自动弹暂停
 document.addEventListener('pointerlockchange', () => {
-  if (document.pointerLockElement === canvas) return;
+  if (document.pointerLockElement === canvas){ignoreLockedMove=true;mouse.x=W/2;mouse.y=H/2;mouse.active=true;return;}
   if (performance.now() < lockGraceUntil) return;
   if (firstPersonLocked() && !panel && !G.gameOver){
     clearInput();
@@ -155,7 +157,7 @@ canvas.addEventListener('mousedown', e => {
   }
   if (e.button !== 0) return;
 
-  if (hitUI(p.x, p.y)) return;   // 点中了界面
+  if (!(firstPersonLocked()&&!panel) && hitUI(p.x, p.y)) return;   // 锁定视角不误触 HUD
   if (panel || G.gameOver) return;
   // 仅在游戏画面点击时锁定，避免打开界面时抢走鼠标。
   if (window.Pixel3D && Pixel3D.active() && document.pointerLockElement !== canvas &&
@@ -204,10 +206,15 @@ canvas.addEventListener('wheel', e => {
     return;
   }
   if (panel && panel !== 'inventory') return;
-  selectHotbar((selectedHotbar + (e.deltaY > 0 ? 1 : -1) + HOTBAR_SIZE) % HOTBAR_SIZE);
+  scrollHotbar(e.deltaY);
 }, { passive: false });
 
+function scrollHotbar(delta){
+  if(delta)selectHotbar((selectedHotbar+(delta>0?1:-1)+HOTBAR_SIZE)%HOTBAR_SIZE);
+}
 function selectHotbar(index){
+  if(!Number.isInteger(index)||index<0||index>=HOTBAR_SIZE)return;
+  if(selectedHotbar!==index)hotbarNoticeUntil=performance.now()+1600;
   selectedHotbar = index;
   recalcEquipment();
 }
@@ -428,7 +435,7 @@ function onKeyPress(code,event){
   if (code === 'KeyY'){ castSkill('dash'); return; }
   if (code === 'KeyU'){ castSkill('nova'); return; }
   if (code === 'KeyH'){ useHealing(); return; }
-  if (code === 'KeyF'){ if(G.inCave){ returnToSurface(); return; } tryUseCaveEntrance(); return; }
+  if (code === 'KeyF'){ interactNearby(); return; }
   if (code === 'KeyQ'){ placeTorch(); return; }
   if (code === 'Space'){
     if (window.Pixel3D && Pixel3D.active()) tryPlayerJump();

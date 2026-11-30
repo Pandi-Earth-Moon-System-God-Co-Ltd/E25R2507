@@ -448,8 +448,8 @@ function drawPlayer(x, y){
   }
 
   // Head, hair and face
-  R(x-5, y-27, 10, 10, skin.base);
-  R(x-5, y-28, 10, 4, hair.color);
+  ctx.fillStyle=skin.base;ctx.beginPath();ctx.ellipse(x,y-22,5,5.5,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=hair.color;ctx.beginPath();ctx.ellipse(x,y-25.5,5,3.3,0,Math.PI,Math.PI*2);ctx.fill();
   R(x-6, y-25, 2, 5, hair.color);
   R(x+4, y-25, 2, 5, hair.color);
   R(x-4, y-27, 8, 2, hair.light);

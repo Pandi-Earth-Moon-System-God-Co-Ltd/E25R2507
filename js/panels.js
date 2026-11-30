@@ -135,10 +135,6 @@ function drawPausePanel(){
     txt(v, px+PW-24, ry, { size:8, bold:true, color:PAL.ink, align:'right' });
     ry+=15;
   }
-  const cbx=W/2-48, cby=py+116;
-  uiButton(cbx, cby, 96, 14, '人物外观  O', { kind:'blue' });
-  uiButtons.push({x:cbx, y:cby, w:96, h:14, fn:() => { characterReturnPanel='pause'; panel='character'; }});
-
   const studioX=W/2-104,studioY=py+136;
   uiButton(studioX,studioY,98,15,'创作工坊 F2',{kind:'gold'});
   uiButtons.push({x:studioX,y:studioY,w:98,h:15,fn:openGameStudio});

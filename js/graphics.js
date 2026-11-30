@@ -18,12 +18,12 @@ const GFX_PRESETS = {
   },
   balanced: {
     id:'balanced', label:'均衡', detail:'标准分辨率 · 中等视距 · 简易光照',
-    resolution:2, viewDistance:22, lighting:true, shadows:false,
+    resolution:4, viewDistance:22, lighting:true, shadows:false,
     water:true, particles:1, fog:2, animatedWater:true,
   },
   high: {
     id:'high', label:'高清', detail:'高分辨率 · 较远视距 · 火把光照与阴影',
-    resolution:3, viewDistance:30, lighting:true, shadows:true,
+    resolution:4, viewDistance:30, lighting:true, shadows:true,
     water:true, particles:1.4, fog:1, animatedWater:true,
   },
   ultra: {
@@ -36,9 +36,9 @@ const GFX_PRESETS = {
 const GFX_DEFAULTS = Object.freeze({
   version: 1,
   engine: '3d',
-  preset: 'high',
-  resolution: 3,
-  viewDistance: 30,
+  preset: 'balanced',
+  resolution: 4,
+  viewDistance: 22,
   lighting: true,
   shadows: true,
   water: true,

@@ -4,6 +4,7 @@
   let settings={...defaults};
   let audioContext=null,musicGain=null,soundGain=null,musicTimer=0,step=0;
   let customMusicData='',customSoundData='',customMusicPlayer=null;
+  const pianoPath='assets/music/piano-v6.ogg';
   let customActionSounds={},customContentSounds={};
 
   function readSettings(){
@@ -67,6 +68,7 @@
     const AudioContextType=window.AudioContext||window.webkitAudioContext;
     if(!AudioContextType)return;
     if(!audioContext){
+      if(!customMusicPlayer&&typeof Audio==='function'){customMusicPlayer=new Audio(pianoPath);customMusicPlayer.loop=true;customMusicPlayer.preload='metadata';}
       audioContext=new AudioContextType();
       musicGain=audioContext.createGain();soundGain=audioContext.createGain();
       musicGain.connect(audioContext.destination);soundGain.connect(audioContext.destination);
@@ -299,7 +301,7 @@
     customMusicData=music;customSoundData=sound;
     customActionSounds=nextActions;customContentSounds=nextContent;
     if(customMusicPlayer)customMusicPlayer.pause();
-    customMusicPlayer=music?new Audio(music):null;
+    customMusicPlayer=typeof Audio==='function'?new Audio(music||pianoPath):null;
     if(customMusicPlayer){customMusicPlayer.loop=true;customMusicPlayer.preload='auto';}
     if(audioContext)apply();
   }

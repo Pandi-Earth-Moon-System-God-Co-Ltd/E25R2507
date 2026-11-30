@@ -52,7 +52,7 @@ function drawIsoTile(tx,ty,shakeX,shakeY){
   ctx.moveTo(sx,sy-halfH);ctx.lineTo(sx+halfW,sy);
   ctx.lineTo(sx,sy+halfH);ctx.lineTo(sx-halfW,sy);
   ctx.closePath();ctx.clip();
-  if(G.mapId){
+  if(G.mapId&&getWorldTerrainIndex(tx,ty,G.worldLayer)!==8){
     ctx.drawImage(worldCv,tx*TILE,ty*TILE,TILE,TILE,
       sx-halfW,sy-halfH,TILE*ISO_X*2,TILE*ISO_Y*2);
   }else{
@@ -112,13 +112,13 @@ function render(){
   }
 
   if(rendered3D){
-    ctx.imageSmoothingEnabled=false;
+    ctx.imageSmoothingEnabled=true;
     ctx.drawImage(Pixel3D.canvas(),0,0,W,H);
+    ctx.imageSmoothingEnabled=false;
     drawWeatherOverlay();
     drawScreenFx();
     drawCombatFx();
     if(window.PixelSurvivalAnimations)PixelSurvivalAnimations.draw(ctx,W,H,G,player);
-    drawWorldActionHint();
     drawCrosshair();
     drawHudAndPanels();
     drawTooltip();
@@ -129,7 +129,6 @@ function render(){
   drawScreenFx();
   drawCombatFx();
   if(window.PixelSurvivalAnimations)PixelSurvivalAnimations.draw(ctx,W,H,G,player);
-  drawWorldActionHint();
   drawCrosshair();
   drawHudAndPanels();
   drawTooltip();
@@ -432,16 +431,21 @@ function drawScreenFx(){
 /* ── HUD 与面板（两种引擎共用） ───────────────────── */
 function drawHudAndPanels(){
   uiButtons = [];
-  if(window.Pixel3D && typeof Pixel3D.firstPerson==='function' && Pixel3D.firstPerson()) drawFirstPersonHand();
+  if(!panel&&window.Pixel3D && typeof Pixel3D.firstPerson==='function' && Pixel3D.firstPerson()&&!Pixel3D.firstPersonModel?.()) drawFirstPersonHand();
+  if(!panel&&G.worldLayer==='surface'&&villageHouses.some(h=>Math.hypot(h.x-player.x,h.y-player.y)<TILE*7)){
+    // No permanent village label.
+  }
   drawStatusBars();
   drawCompactHud();
   drawSkillHud();
-  drawTutorial();
-  drawCampNavigation();
+  // Tutorial available in help center.
+  if(showMap)drawCampNavigation();
+  if(showMap)drawDungeonNavigation();
   drawPerformanceMonitor();
   if(showMap) drawMinimap();
   if(panel!=='inventory'&&panel!=='craft') drawHotbar();
   drawHints();
+  drawWorldActionHint();
   drawToast();
 
   if(panel==='inventory'){
@@ -532,7 +536,8 @@ function drawLighting(){
   const playerPos=worldToScreen(player.x,player.y);
   const px=playerPos.x;
   const py=playerPos.y-10;
-  const grad = lctx.createRadialGradient(px, py, 6, px, py, 112);
+  const heldTorch=selectedHeldItemId()==='torch';
+  const grad = lctx.createRadialGradient(px, py, 6, px, py, heldTorch ? 195+Math.sin(G.time*9)*4 : 112);
   grad.addColorStop(0,    'rgba(0,0,0,1)');
   grad.addColorStop(0.42, 'rgba(0,0,0,0.68)');
   grad.addColorStop(1,    'rgba(0,0,0,0)');

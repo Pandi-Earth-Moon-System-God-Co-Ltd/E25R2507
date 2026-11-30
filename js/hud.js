@@ -9,6 +9,7 @@ function drawCrosshair(){
   const x = firstPerson ? W / 2 : mouse.x;
   const y = firstPerson ? H / 2 : mouse.y;
   const c = 'rgba(255,255,255,0.85)';
+  if(firstPerson){R(x-6,y-1,4,3,'#202020');R(x+3,y-1,4,3,'#202020');R(x-1,y-6,3,4,'#202020');R(x-1,y+3,3,4,'#202020');R(x-5,y,3,1,c);R(x+3,y,3,1,c);R(x,y-5,1,3,c);R(x,y+3,1,3,c);R(x,y,1,1,c);return;}
   R(x-7, y, 5, 1, c);
   R(x+3, y, 5, 1, c);
   R(x, y-7, 1, 5, c);
@@ -152,6 +153,12 @@ function drawMinimap(){
     ctx.fillStyle = 'rgba(8,14,48,' + (G.darkness * 0.72) + ')';
     ctx.fillRect(mx, my, MW, MH);
   }
+  if(G.worldLayer==='surface')for(const house of villageHouses){
+    const point=mapPoint(house.x,house.y);
+    if(point.x>=mx+2&&point.x<=mx+MW-2&&point.y>=my+2&&point.y<=my+MH-2){R(point.x-2,point.y-2,4,4,'#e5c68a');R(point.x-1,point.y-1,2,2,'#935a35');}
+  }
+  const gates=G.inCave?(G.caveArrival?[G.caveArrival]:[]):caveEntrances;
+  for(const gate of gates){const p=mapPoint(gate.x,gate.y);if(p.x>=mx+2&&p.x<=mx+MW-2&&p.y>=my+2&&p.y<=my+MH-2){R(p.x-3,p.y-3,7,7,'#291a0b');R(p.x-2,p.y-2,5,5,G.inCave?'#82ffbf':'#ffb54a');R(p.x-1,p.y-1,3,3,'#291a0b');}}
   for (const t of torches){
     const point=mapPoint(t.x,t.y);
     if(point.x>=mx&&point.x<=mx+MW&&point.y>=my&&point.y<=my+MH)
@@ -253,10 +260,10 @@ function drawHotbar(){
       countText(count > 64 ? 64 : count, sx + SLOT - 2, sy + SLOT - 2);
     }
     if (selected){
-      R(sx, sy, SLOT, 1, '#ffffff');
-      R(sx, sy + SLOT - 1, SLOT, 1, '#ffffff');
-      R(sx, sy, 1, SLOT, '#ffffff');
-      R(sx + SLOT - 1, sy, 1, SLOT, '#ffffff');
+      R(sx, sy, SLOT, 1, '#e8c477');
+      R(sx, sy + SLOT - 1, SLOT, 1, '#e8c477');
+      R(sx, sy, 1, SLOT, '#e8c477');
+      R(sx + SLOT - 1, sy, 1, SLOT, '#e8c477');
     }
     uiButtons.push({ x: sx, y: sy, w: SLOT, h: SLOT, fn: () => selectHotbar(i) });
   }
@@ -266,60 +273,10 @@ function drawHotbar(){
    HUD：第一人称手持物品
    ══════════════════════════════════════════════════════════ */
 function drawFirstPersonHand(){
-  const p = player;
-  const appearance = p.appearance || DEFAULT_PLAYER_APPEARANCE;
-  const outfit = PLAYER_CUSTOMIZATION.outfit[appearance.outfit] || PLAYER_CUSTOMIZATION.outfit[0];
-  const skin = PLAYER_CUSTOMIZATION.skin[appearance.skin] || PLAYER_CUSTOMIZATION.skin[0];
-  const id = hotbar[selectedHotbar];
-  const gait = playerMoveBlend();
-  const stride = Math.sin(p.walkPhase * 2.5) * gait;
-  const attackT = p.swing > 0 ? 1 - p.swing / ATTACK_ANIM_DURATION : -1;
-  const attackPhase = attackT >= 0 ? Math.sin(clamp(attackT, 0, 1) * Math.PI * 2) : 0;
-  const isWeaponOrTool = !!(id && ITEMS[id] && ['weapon', 'tool'].includes(ITEMS[id].kind));
-  const scale = clamp(H / 270, 0.75, 1.6);
-  const length = 150 * scale;
-  const width = 42 * scale;
-  const bob = (stride * 1.2 + Math.sin(G.time * 2.4) * 0.5 * (1 - gait)) * scale;
-  const jump = Math.min(9, (p.jumpHeight || 0) * 3) * scale;
-  const x = W + 8 * scale;
-  const y = H + 8 * scale + bob - jump;
-  const swingAngle = clamp(stride * 0.2 + attackPhase, -1, 1) * Math.PI / 9;
-  const rotation = -1 + swingAngle;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
-  ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = '#171717';
-  ctx.fillRect(-width / 2, -length, width, length);
-  ctx.fillStyle = outfit.shadow;
-  ctx.fillRect(-width / 2 + scale, -length + scale, width - 2 * scale, length - scale);
-  ctx.fillStyle = outfit.base;
-  ctx.fillRect(-width / 2 + 2 * scale, -length + scale, width - 5 * scale, length - 2 * scale);
-  ctx.fillStyle = outfit.light || outfit.base;
-  ctx.fillRect(-width / 2 + 2 * scale, -length + scale, 6 * scale, length - 5 * scale);
-  ctx.fillStyle = skin.shadow;
-  ctx.fillRect(-width / 2 + scale, -length, width - 2 * scale, 20 * scale);
-  ctx.fillStyle = skin.base;
-  ctx.fillRect(-width / 2 + 2 * scale, -length + scale, width - 4 * scale, 18 * scale);
-  ctx.fillStyle = skin.light || skin.base;
-  ctx.fillRect(-width / 2 + 2 * scale, -length + scale, 9 * scale, 12 * scale);
-  if (id && ITEMS[id]){
-    const item = ITEMS[id];
-    const itemSize = (isWeaponOrTool ? 90 : 64) * scale;
-    const grip = item.firearm ? { x:0.38, y:0.65 } : item.icon === 'sword' ? { x:0.66, y:0.84 } : { x:0.5, y:0.82 };
-    ctx.save();
-    const itemLift = ((isWeaponOrTool ? 20 : 0) + (item.icon === 'sword' ? 35 : 0)) * scale;
-    const swordOffsetX = item.icon === 'sword' ? 15 * scale : 0;
-    const swordOffsetY = item.icon === 'sword' ? 10 * scale : 0;
-    ctx.translate(
-      -Math.sin(rotation) * itemLift + Math.cos(rotation) * swordOffsetX + Math.sin(rotation) * swordOffsetY,
-      -length + 8 * scale - Math.cos(rotation) * itemLift - Math.sin(rotation) * swordOffsetX + Math.cos(rotation) * swordOffsetY
-    );
-    ctx.rotate(-0.25);
-    drawItemIcon(ctx, id, -grip.x * itemSize, -grip.y * itemSize, itemSize);
-    ctx.restore();
-  }
-  ctx.restore();
+  // No flat block arm when 3D meshes cannot render. Keep selected item visible.
+  const id=hotbar[selectedHotbar];if(!id||!ITEMS[id]||!(inv[id]>0))return;
+  const size=34*clamp(H/270,.75,1.6);
+  ctx.save();ctx.globalAlpha=.9;drawItemIcon(ctx,id,W-size-10,H-size-32,size);ctx.restore();
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -333,7 +290,7 @@ function drawInventoryPanel(){
   ctx.fillRect(0, 0, W, H);
 
   const px = INVENTORY_PANEL.x, py = INVENTORY_PANEL.y, pw = INVENTORY_PANEL.w, ph = INVENTORY_PANEL.h;
-  drawMcContainer('inventory', px, py, pw, ph);
+  R(px-2,py-2,pw+4,ph+4,'#b99a60');R(px,py,pw,ph,'#24282b');txt('背包',px+8,py-12,{size:8,bold:true,color:'#f2d9a6'});R(px+26,py+8,50,64,'#15191c');for(let i=0;i<4;i++)uiSlot(px+8,py+8+i*18,16,{fill:'#44484a'});for(let i=0;i<27;i++)uiSlot(px+8+i%9*18,py+84+Math.floor(i/9)*18,16,{fill:'#44484a'});for(let i=0;i<HOTBAR_SIZE;i++)uiSlot(px+8+i*18,py+142,16,{fill:'#44484a',selected:i===selectedHotbar});for(let i=0;i<4;i++)uiSlot(px+98+i%2*18,py+18+Math.floor(i/2)*18,16,{fill:'#44484a'});uiSlot(px+154,py+28,16,{fill:'#44484a'});txt('×',px+pw-7,py-12,{size:9,color:'#f2d9a6'});uiButtons.push({x:px+pw-15,y:py-15,w:18,h:14,fn:()=>{returnHeldToInventory();panel=null;}});
 
   // 四个防具槽
   EQUIPMENT_ARMOR_SLOTS.forEach((slot, index) => {
@@ -379,33 +336,20 @@ function drawInventoryPanel(){
   R(trashX + 10, trashY + 10, 1, 4, '#3f3f3f');
   if (slotHover(trashX, trashY, 18)) paintSlotHover(trashX, trashY, 18);
 
-  // 底部提示
-  R(px, py + ph + 4, pw, 11, 'rgba(0,0,0,0.62)');
-  txt('左键拿起整组 · 右键拿一半 · C 合成台 · T 生存进阶', px + pw / 2, py + ph + 6,
-    { size:6, bold:true, color:'#e7e7e7', align:'center' });
-
   // 手中的物品
   drawHeldStack();
 }
 
 /* 背包里的角色预览（MC 原版会在这里显示玩家模型） */
-function drawInventoryPlayerPreview(x, y, w, h){
-  const livePlayer = player;
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(x, y, w, h);
-  ctx.clip();
-  try{
-    ctx.translate(x + w / 2, y + h - 4);
-    ctx.scale(1.45, 1.45);
-    player = { ...livePlayer, x:0, y:0, swing:0, walkPhase:0, invuln:0, attackAngle:0 };
-    drawPlayer(0, 0);
-  }catch(error){
-    /* 预览失败不影响背包使用 */
-  }finally{
-    player = livePlayer;
-    ctx.restore();
-  }
+function drawInventoryPlayerPreview(x,y,w,h){
+  // A compact equipment summary, not the mismatched old pixel avatar.
+  const id=hotbar[selectedHotbar];
+  if(id&&ITEMS[id]&&inv[id]>0)drawItemIcon(ctx,id,x+w/2-13,y+8,26);
+  else txt('—',x+w/2,y+16,{size:12,color:'#899397',align:'center'});
+  iconHeart(x+5,y+39);
+  uiBar(x+16,y+39,w-21,7,player.hp/player.maxHp,{dark:PAL.hpDark,light:PAL.hpLight,top:'#ffb0a0'});
+  iconFood(x+5,y+51);
+  uiBar(x+16,y+51,w-21,7,player.hunger/player.maxHunger,{dark:PAL.hungerDark,light:PAL.hungerLight,top:'#ffd060'});
 }
 
 /* ── 通用：鼠标上拿着的物品 ─────────────────── */
@@ -442,55 +386,55 @@ function drawToast(){
 /* ══════════════════════════════════════════════════════════
    HUD：底部操作提示
    ══════════════════════════════════════════════════════════ */
+let hotbarNoticeUntil=0;
 function drawHints(){
-  if (panel) return;
-  const fp = !!(window.Pixel3D && typeof Pixel3D.firstPerson === 'function' && Pixel3D.firstPerson());
-  const is3D = !!(window.Pixel3D && Pixel3D.active());
-  const hint = is3D
-    ? localizeGameText(fp
-      ? 'WASD移动 · 鼠标转视角 · 空格跳跃 · 左键攻击 · 右键使用 · F5第三人称 · ESC暂停'
-      : 'WASD移动/Shift冲刺 · 点击后鼠标转视角 · 中键拖动 · 空格跳跃 · 左键攻击 · F5第一人称 · M地图')
-    : localizeGameText('WASD移动/Shift冲刺 · 左键攻击 · 右键使用 · E背包 · C合成 · F5第一人称 · M地图');
-  ctx.font = 'bold 6px '+UI_FONT;
-  ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(0,0,0,0.8)';
-  ctx.fillText(hint, W/2+1, H - 64);
-  ctx.fillStyle = 'rgba(235,235,235,0.9)';
-  ctx.fillText(hint, W/2, H - 65);
-  ctx.textAlign = 'left';
-  if(devModeEnabled){
-    R(W-92,4,88,12,'rgba(28,38,28,0.88)');
-    txt('DEV 已开启 · F4',W-48,6,{size:6,bold:true,color:'#b7e88b',align:'center'});
-  }
+ if(panel||G.gameOver)return;
+ if(performance.now()<hotbarNoticeUntil){
+  const id=hotbar[selectedHotbar], item=id&&ITEMS[id]&&inv[id]>0?ITEMS[id]:null;
+  const label=item?item.name:'空手';setFont(9,true);
+  const w=Math.max(65,ctx.measureText(localizeGameText(label)).width+32),x=(W-w)/2;
+  ctx.save();ctx.globalAlpha=clamp((hotbarNoticeUntil-performance.now())/350,0,1);
+  R(x,4,w,17,'rgba(17,20,20,.86)');R(x,4,w,1,'#b99a60');
+  if(item)drawItemIcon(ctx,id,x+4,6,12);
+  txt(label,W/2+(item?6:0),8,{size:9,bold:true,color:'#f4e3bc',align:'center'});ctx.restore();
+ }
+ const buttons=[['E','背包',()=>{panel='inventory';clearInput();}],['J','帮助',()=>openGuidePanel(null)],['Esc','设置',()=>{panel='pause';clearInput();}]];
+ buttons.forEach(([key,label,fn],i)=>{const x=i===0?7:W-74+(i-1)*34,y=H-23;R(x,y,30,17,'rgba(20,23,23,.85)');txt(key,x+15,y+2,{size:6,bold:true,color:'#e6c98f',align:'center'});txt(label,x+15,y+9,{size:5,color:'#eee',align:'center'});uiButtons.push({x,y,w:30,h:17,fn});});
 }
 
-function drawWorldActionHint(){
-  if (panel || G.gameOver) return;
+function nearestWorldAction(){
+  if(panel||G.gameOver)return null;
+  let best=null;
+  const consider=(object,text,run,range=3)=>{
+    if(!object)return;
+    const distance=Math.hypot(object.x-player.x,object.y-player.y);
+    if(distance<=TILE*range&&(!best||distance<best.distance))best={object,text,run,distance};
+  };
+  if(G.inCave)consider(G.caveArrival,'返回地表',()=>returnToSurface(),4);
+  else for(const entry of caveEntrances)consider(entry,'进入地牢',()=>tryUseCaveEntrance(),4);
+  for(const machine of machines)consider(machine,'打开工作站',()=>{
+    if(window.PixelSurvivalAudio)PixelSurvivalAudio.play('craft');
+    panel='machine';selectedMachine=machine;machinePanelTab='input';machinePanelPage=0;clearInput();
+    if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
+  });
+  if(!G.inCave)for(const v of villagers)consider(v,'交易',()=>openVillageTrade(v));
+  for(const r of ruins)if(!r.opened)consider(r,'探索遗迹',()=>openRuin(r));
+  for(const b of placedBlocks)if(b.type==='worldGate')consider(b,'挑战核心',()=>activateWorldGate(b));
+  for(const f of torches)if(f.kind==='campfire')consider(f,'篝火',()=>interactCampfire(f,hotbar[selectedHotbar]));
   const river=findRiverTileNear(player.x,player.y,TILE*3);
-  const nearby = [
-    ...caveEntrances.map(entry=>{
-      const targetY=G.inCave?CAVE_LINE+TILE/2:CAVE_LINE-TILE/2;
-      return {object:{x:entry.x,y:targetY},distance:Math.hypot(entry.x-player.x,targetY-player.y),
-        text:G.inCave?'F 返回地表':'F 进入地下洞穴'};
-    }),
-    ...machines.map(object => ({object, distance:Math.hypot(object.x-player.x,object.y-player.y), text:'右键打开工作站 · '+MACHINE_TYPES[object.type].name})),
-    ...villagers.map(object=>({object,distance:Math.hypot(object.x-player.x,object.y-player.y),text:'右键与村民交易 · 金币 '+(inv.coin||0)})),
-    ...ruins.filter(object => !object.opened).map(object => ({object, distance:Math.hypot(object.x-player.x,object.y-player.y), text:'右键探索遗迹'})),
-    ...(river?[{object:river,distance:river.distance,text:inv.emptyBottle>0?'右键河流装水 · 熔炉烧开可恢复更多':'需要空瓶才能装水'}]:[]),
-    ...placedBlocks.filter(object=>object.type==='worldGate').map(object=>({object,distance:Math.hypot(object.x-player.x,object.y-player.y),
-      text:'右键挑战世界核心 · 需遗迹装备与巨像战绩'})),
-  ].filter(entry => entry.distance <= TILE*4)
-    .sort((a,b) => a.distance-b.distance)[0];
-  if (!nearby) return;
-
-  const pos=worldToScreen(nearby.object.x,nearby.object.y);
-  const sx=pos.x;
-  const sy=pos.y-24;
-  if (sx < 20 || sx > W-20 || sy < 18 || sy > H-50) return;
-  ctx.font = 'bold 6px '+UI_FONT;
-  const width = Math.min(W-16,ctx.measureText(localizeGameText(nearby.text)).width+10);
-  const x = clamp(sx-width/2,8,W-width-8);
-  R(x,sy,width,12,'rgba(0,0,0,0.82)');
-  R(x,sy,width,1,'rgba(255,255,255,0.25)');
-  txt(nearby.text,x+width/2,sy+3,{size:6,bold:true,color:'#fff0bd',align:'center'});
+  if(river&&inv.emptyBottle>0)consider(river,'装水',()=>{if(takeItem('emptyBottle',1)){addItem('dirtyWater',1);showToast('已装入瓶装河水','#a8e0ff');}});
+  return best;
+}
+function interactNearby(){const action=nearestWorldAction();if(!action)return false;action.run();return true;}
+function drawWorldActionHint(){
+  const action=nearestWorldAction();if(!action)return;
+  const pos=worldToScreen(action.object.x,action.object.y);
+  const sx=pos.visible!==false&&Number.isFinite(pos.x)?clamp(pos.x,42,W-42):W/2;
+  const sy=pos.visible!==false&&Number.isFinite(pos.y)?clamp(pos.y-26,33,H-60):H*.65;
+  setFont(7,true);const width=Math.max(32,ctx.measureText(localizeGameText(action.text)).width+24);
+  const x=clamp(sx-width/2,8,W-width-8);
+  R(x,sy,width,14,'rgba(14,18,19,.88)');R(x,sy,width,1,'#b99a60');
+  R(x+2,sy+2,13,10,'#d8bd85');txt('F',x+8.5,sy+3,{size:7,bold:true,color:'#28241d',align:'center'});
+  txt(action.text,x+18,sy+3,{size:7,bold:true,color:'#fff0bd'});
+  uiButtons.push({x,y:sy,w:width,h:14,fn:interactNearby});
 }

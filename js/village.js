@@ -12,37 +12,85 @@ const VILLAGE_TRADES=[
   {kind:'sell',id:'goldIngot',count:1,price:18},
 ];
 
-function generateVillage(){
-  villagers=[];
-  villageHouses=[];
-  const cx=Math.round(player.x/TILE)*TILE,cy=Math.round(player.y/TILE)*TILE;
-  const layout=[
-    {dx:48,dy:-32,name:'阿禾',job:'农夫'},
-    {dx:-48,dy:-32,name:'石叔',job:'采集商'},
-    {dx:0,dy:48,name:'小满',job:'村庄商人'},
-  ];
-  for(let i=0;i<layout.length;i++){
-    const spot=layout[i];
-    const x=G.mapId?clamp(cx+spot.dx,32,WORLD_W-32):cx+spot.dx;
-    const y=G.mapId?clamp(cy+spot.dy,32,CAVE_LINE-32):cy+spot.dy;
-    villageHouses.push({x,y,type:i});
-    villagers.push({id:'village-'+i,x:x+4,y:y+TILE*1.9,name:spot.name,job:spot.job});
+function villageName(){
+  const names=['翡翠谷镇','晨曦镇','鹿鸣溪镇','银松镇','风铃镇','橡木集市'];
+  return names[Math.abs(Number(G.worldSeed)||0)%names.length];
+}
+// Houses face one of the two 3-tile-wide streets. Mesh front is local +Z.
+const VILLAGE_RADIUS=10, VILLAGE_STREET_HALF=1.5, VILLAGE_HOUSE_HALF=1.65;
+function villageCenter(){
+  const o=G&&G.villageOrigin;if(!o)return null;
+  const snap=v=>(Math.floor(v/TILE)+.5)*TILE;
+  if(!G.mapId)return {x:snap(o.x),y:snap(o.y)};
+  return {x:snap(clamp(o.x,11*TILE,(MAP_W-12)*TILE)),y:snap(clamp(o.y,11*TILE,CAVE_LINE-12*TILE))};
+}
+function villageStreetAt(x,y){
+  const o=villageCenter();if(!o)return false;
+  const dx=Math.abs(x-o.x)/TILE,dy=Math.abs(y-o.y)/TILE;
+  return (dx<VILLAGE_STREET_HALF&&dy<=VILLAGE_RADIUS)||(dy<VILLAGE_STREET_HALF&&dx<=VILLAGE_RADIUS);
+}
+function villageGradedAt(x,y){
+  const o=villageCenter();return !!(o&&Math.abs(x-o.x)<=VILLAGE_RADIUS*TILE&&Math.abs(y-o.y)<=VILLAGE_RADIUS*TILE);
+}
+function villageHouseContains(h,x,y,r=0){
+  return Math.abs(h.x-x)<TILE*VILLAGE_HOUSE_HALF+r&&Math.abs(h.y-y)<TILE*VILLAGE_HOUSE_HALF+r;
+}
+function villageHouseBlocked(x,y,r=0){
+  return !!(G&&G.worldLayer==='surface'&&villageHouses.some(h=>villageHouseContains(h,x,y,r)));
+}
+function villageProtected(x,y){
+  const center=villageCenter();
+  return villageGradedAt(x,y)||!!(center&&Math.hypot(x-center.x,y-center.y)<=10*TILE)||villageHouses.some(h=>Math.hypot(x-h.x,y-h.y)<=10*TILE);
+}
+function pruneVillageClutter(){
+  if(!G||G.worldLayer!=='surface')return;
+  for(const list of [trees,rocks,bushes])for(let i=list.length-1;i>=0;i--){
+    const o=list[i];if(villageProtected(o.x,o.y))list.splice(i,1);
   }
+}
+function generateVillage(){
+  villagers=[];villageHouses=[];
+  if(!G.villageOrigin)G.villageOrigin={x:(Math.floor(player.x/TILE)+.5)*TILE,y:(Math.floor(player.y/TILE)+.5)*TILE};
+  const {x:cx,y:cy}=villageCenter();
+  // Each quadrant has a pair of lots, one facing the N/S street, one the E/W street.
+  const layout=[
+    [-4,-7,1,0,'艾琳','农夫'],[-7,-4,0,1,'罗恩','采集商'],
+    [4,-7,-1,0,'米娅','村庄商人'],[7,-4,0,1,'莱恩','铁匠'],
+    [-4,7,1,0,'莉莉','园丁'],[-7,4,0,-1,'诺亚','守卫'],
+    [4,7,-1,0,'菲奥娜','旅店老板'],[7,4,0,-1,'卢卡','木匠'],
+  ];
+  const objects=G.worldLayer==='surface'?[...placedBlocks,...machines,...farmPlots,...torches,...caveEntrances,...chests,...ruins]:[];
+  for(const [key,state] of Object.entries(G.chunkStates||{}))if(key.startsWith('surface:'))for(const type of ['placedBlocks','machines','farmPlots','torches','caveEntrances','chests','ruins'])if(Array.isArray(state[type]))objects.push(...state[type]);
+  for(let i=0;i<layout.length;i++){
+    const [dx,dy,fx,fy,name,job]=layout[i],x=cx+dx*TILE,y=cy+dy*TILE;
+    const h={x,y,type:i,fx,fy,yaw:Math.atan2(-fx,fy)};
+    // Do not overwrite user-built structures or special map water tiles.
+    const conflicts=objects.some(o=>villageHouseContains(h,o.x,o.y,TILE*.5));
+    if(conflicts)continue;
+    if(G.mapId){let dry=true;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){
+      const t=getWorldTerrainIndex(Math.floor(x/TILE)+a,Math.floor(y/TILE)+b,'surface');if(t===4||t<0)dry=false;
+    }if(!dry)continue;}
+    villageHouses.push(h);
+    villagers.push({id:'village-'+i,x:x+fx*TILE*2.35-fy*TILE*.65,y:y+fy*TILE*2.35+fx*TILE*.65,name,job,role:i%3});
+  }
+  pruneVillageClutter();
 }
 
 function drawVillageHouse(house,x,y){
-  const palette=[['#b88655','#704c36'],['#9d744e','#5b4938'],['#c29b64','#725537']][house.type%3];
-  R(x-15,y-3,30,4,'rgba(0,0,0,0.25)');
-  R(x-12,y-19,24,17,'#d7c79b');
-  R(x-10,y-17,20,13,'#bba77b');
-  R(x-15,y-21,30,5,palette[0]);
-  R(x-12,y-25,24,5,palette[1]);
-  R(x-8,y-28,16,4,palette[0]);
-  R(x-3,y-11,6,9,'#69452f');
-  R(x-2,y-9,1,1,'#e6c877');
-  R(x-9,y-16,4,4,'#8dc1c1');
-  R(x+5,y-16,4,4,'#8dc1c1');
-  R(x-1,y-16,2,4,'#f3e7c2');
+  // 2.5D fallback uses the same cardinal front as the 3D mesh.
+  const wall='#d7c79b',shade='#b6a17a',roof=['#a65c3e','#695747','#9b6339'][house.type%3];
+  const pt=(dx,dy,h=0)=>[x+(dx-dy)*ISO_X*TILE,y+(dx+dy)*ISO_Y*TILE-h];
+  const poly=(points,color)=>{ctx.beginPath();ctx.moveTo(...points[0]);for(const p of points.slice(1))ctx.lineTo(...p);ctx.closePath();ctx.fillStyle=color;ctx.fill();};
+  const a=1.3,h=28,fx=house.fx??0,fy=house.fy??1;
+  const face=(ax,ay,bx,by,col)=>poly([pt(ax,ay),pt(bx,by),pt(bx,by,h),pt(ax,ay,h)],col);
+  face(-a,a,a,a,wall);face(a,-a,a,a,shade);
+  // Visible walls get doors only when their outward normal matches the house orientation.
+  if(fx===1||fy===1){const sx=fy===1?1:0,sy=fx===1?1:0;const dx=fx*a,dy=fy*a;
+    poly([pt(dx-sx*.30,dy-sy*.30),pt(dx+sx*.30,dy+sy*.30),pt(dx+sx*.30,dy+sy*.30,15),pt(dx-sx*.30,dy-sy*.30,15)],'#63432e');}
+  const r=1.48;
+  poly([pt(-r,-r,h),pt(r,-r,h),pt(r,r,h),pt(-r,r,h)],roof);
+  poly([pt(-r,-r,h),pt(r,-r,h),pt(r,0,h+13),pt(-r,0,h+13)],'#bb8054');
+  poly([pt(-r,0,h+13),pt(r,0,h+13),pt(r,r,h),pt(-r,r,h)],roof);
 }
 
 function drawVillager(villager,x,y){
@@ -62,6 +110,7 @@ function openVillageTrade(villager){
   selectedVillager=villager;
   clearInput();
   panel='trade';
+  if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
 }
 
 function completeVillageTrade(trade){
@@ -83,7 +132,7 @@ function completeVillageTrade(trade){
 function drawTradePanel(){
   uiButtons=[];
   drawMcBackdrop(0.64);
-  const name=selectedVillager?selectedVillager.name+' · '+selectedVillager.job:'村庄交易';
+  const name=selectedVillager?villageName()+' · '+selectedVillager.name+' · '+selectedVillager.job:villageName()+' · 交易';
   uiPanel(54,18,372,200,{title:name+'  ·  金币 '+(inv.coin||0),accent:PAL.gold});
   txt('购买 · 花金币换物品',70,40,{size:6,bold:true,color:'#555555'});
   txt('出售 · 物品换金币',254,40,{size:6,bold:true,color:'#555555'});

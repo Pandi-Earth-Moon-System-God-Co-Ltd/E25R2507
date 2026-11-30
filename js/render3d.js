@@ -649,6 +649,8 @@
       { top:CELL.sand, side:CELL.sand, tint:rgb('#d5c39b'), h:0.56, water:true },        // 4 水域
       { top:CELL.sand, side:CELL.sand, tint:rgb('#dccda8'), h:0.98 },                    // 5 沙地
       { top:CELL.snow, side:CELL.snow, tint:rgb('#c3d4d7'), h:1.05 },                    // 6 雪地
+      null,
+      { top:CELL.cobble, side:CELL.stone, tint:rgb('#d8c7b4'), h:1.00 }, // 8 石板街道
     ],
     cave: [
       { top:CELL.cave, side:CELL.cave, tint:rgb('#d4cec8'), h:0.34 },
@@ -773,21 +775,26 @@
   /* 第一人称：眼睛位于角色头部，视角由鼠标控制 */
   function updateFirstPersonCamera(){
     const ground = groundAt(player.x, player.y);
-    const eyeHeight = 1.62;
+    const eyeHeight = 1.68;
+    const clock=performance.now(), dt=clamp((clock-(S.fpClock||clock))/1000,0,.1); S.fpClock=clock;
+    if(!Number.isFinite(S.fpGround)||Math.abs(S.fpGround-ground)>.75||S.fpLayer!==G.worldLayer)S.fpGround=ground;
+    S.fpLayer=G.worldLayer;S.fpGround+=(ground-S.fpGround)*(1-Math.exp(-dt*15));
+    const gait=clamp(Math.hypot(player.vx||0,player.vy||0)/Math.max(1,player.speed||84),0,1);
+    const bob=(player.jumpHeight||0)>0?0:Math.sin(player.walkPhase*2.4)*gait*.025;
     let jitterX = 0, jitterY = 0, jitterZ = 0;
     if (typeof shake === 'number' && shake > 0.1){
-      const amount = Math.min(0.4, shake * 0.04);
+      const amount = Math.min(0.075, shake * 0.009);
       jitterX = (Math.random() * 2 - 1) * amount;
       jitterY = (Math.random() * 2 - 1) * amount * 0.5;
       jitterZ = (Math.random() * 2 - 1) * amount;
     }
     const yaw = look.yaw + orbit.yaw;
-    const pitch = clamp(look.pitch + orbit.pitch, -1.25, 1.2);
+    const pitch = clamp(look.pitch + orbit.pitch, -1.43, 1.43);
     const cosPitch = Math.cos(pitch);
     const fwd = [Math.sin(yaw) * cosPitch, -Math.sin(pitch), Math.cos(yaw) * cosPitch];
     const eye = [
       player.x / TILE + jitterX,
-      ground + eyeHeight + (player.jumpHeight || 0) + jitterY,
+      S.fpGround + eyeHeight + (player.jumpHeight || 0) + jitterY + bob,
       player.y / TILE + jitterZ,
     ];
     const target = [eye[0] + fwd[0] * 8, eye[1] + fwd[1] * 8, eye[2] + fwd[2] * 8];
@@ -799,11 +806,11 @@
       right[2] * fwd[0] - right[0] * fwd[2],
       right[0] * fwd[1] - right[1] * fwd[0],
     ];
-    CAM.fov = 70 * Math.PI / 180;
+    CAM.fov = (64 + (player.sprinting ? 3 : 0)) * Math.PI / 180;
     CAM.tanHalf = Math.tan(CAM.fov / 2);
     const camera = {
       eye, target, fwd, right, up, yaw, pitch, dist: 0,
-      near: 0.08, far: Math.max(60, gfx().viewDistance * 1.6),
+      near: 0.055, far: Math.max(60, gfx().viewDistance * 1.6),
     };
     camera.view = lookAt(mat4(), eye, target, [0, 1, 0]);
     camera.proj = perspective(mat4(), CAM.fov, W / H, camera.near, camera.far);
@@ -886,8 +893,8 @@
     let ambient = mixRgb([0.075, 0.095, 0.16], [0.52, 0.56, 0.55], day);
     const elevation=Math.sin(((G&&G.dayTime)||0)*Math.PI*2);
     const solar=Math.max(0,Math.min(1,elevation*4));
-    let sun = [0.88*solar,0.80*solar,0.62*solar];
-    const daylight=0.2+0.8*solar;
+    let sun = [0.59*solar,0.56*solar,0.47*solar];
+    const daylight=0.10+0.90*solar;
     if (G && G.weather === 'rain'){
       sky = mixRgb(sky, [0.36*daylight, 0.44*daylight, 0.49*daylight], 0.75);
       fogColor = mixRgb(fogColor, [0.42*daylight, 0.50*daylight, 0.55*daylight], 0.75);
@@ -900,12 +907,12 @@
       ambient = mixRgb(ambient, [0.66*daylight, 0.72*daylight, 0.78*daylight], 0.6);
       sun=sun.map(v=>v*0.05);
     }
-    if (G && G.weather === 'heatwave'){
+    if (G && G.weather === 'heatwave' && solar>0){
       sky = mixRgb(sky, [0.78, 0.64, 0.45], 0.25);
       fogColor = mixRgb(fogColor, [0.82, 0.70, 0.52], 0.3);
       sun = [sun[0] * 1.15, sun[1] * 1.0, sun[2] * 0.75];
     }
-    if (G && G.weather === 'drought'){
+    if (G && G.weather === 'drought' && solar>0){
       sky = mixRgb(sky, [0.71, 0.60, 0.45], 0.2);
       fogColor = mixRgb(fogColor, [0.74, 0.64, 0.50], 0.2);
     }
@@ -930,6 +937,14 @@
       if (d > (equip.viewDistance || 28)) return;
       candidates.push({ x, y, z, power, d });
     };
+    // Reserve one of the six real scene lights for the equipped torch.
+    if(selectedHeldItemId()==='torch'){
+      const angle=viewMode==='first'?look.yaw:null;
+      const dx=angle===null?(player.aimX||0):Math.sin(angle);
+      const dz=angle===null?(player.aimY||0):Math.cos(angle);
+      const length=Math.hypot(dx,dz)||1;
+      lights.push({x:px+dx/length*.38,y:groundAt(player.x,player.y)+1.3+(player.jumpHeight||0),z:pz+dz/length*.38,power:6.5+Math.sin(now()*9)*.12});
+    }
     for (const torch of torches){
       if(fireLit(torch))consider(torch.x / TILE, groundAt(torch.x, torch.y) + (torch.kind==='campfire'?.45:.9), torch.y / TILE, torch.kind==='campfire'?8:6.2);
     }
@@ -943,7 +958,7 @@
       }
     }
     candidates.sort((a, b) => a.d - b.d);
-    const count = Math.min(MAX_LIGHTS, candidates.length);
+    const count = Math.min(MAX_LIGHTS-lights.length, candidates.length);
     for (let i = 0; i < count; i++) lights.push(candidates[i]);
     return lights;
   }
@@ -1007,7 +1022,9 @@
     // 第一人称视线就在树旁边，这时不做淡出，避免整片树发虚
     const fade = (viewMode !== 'first' &&
       (nearCamera || occludesCamera(x, base + 3.2, z) || occludesCamera(x, base + 1.4, z))) ? 0.34 : 1;
-    if(fade===1 && S.detailTrees.has(tree) && window.KenneyMeshRenderer && KenneyMeshRenderer.push('tree',String(Math.floor(hash2(tree.x,tree.y)*3)%3),x,base,z,5.0,hash2(tree.y,tree.x)*6.28)){
+    const terrain=getWorldTerrainIndex(Math.floor(x),Math.floor(z),G.worldLayer);
+    const treeKind=terrain===6&&S.detailTrees.has(tree)?'snow':String(Math.floor(hash2(tree.x,tree.y)*3)%3);
+    if(window.KenneyMeshRenderer && KenneyMeshRenderer.push('tree',treeKind,x,base,z,5.0,hash2(tree.y,tree.x)*6.28,{low:!S.detailTrees.has(tree),fade})){
       propShadow(x,z,base,1.8,0.28);return;
     }
     modelAt(x, z, base, 0, 1);
@@ -1043,7 +1060,9 @@
   function drawRock(rock){
     const x = rock.x / TILE, z = rock.y / TILE;
     const base = groundAt(rock.x, rock.y);
-    if(!rock.ore && !rock.spike && Math.hypot(x-player.x/TILE,z-player.y/TILE)<15 && window.KenneyMeshRenderer && KenneyMeshRenderer.push('rock',String(Math.floor(hash2(rock.x,rock.y)*2)%2),x,base,z,1.18,hash2(rock.x,rock.y)*6.28)){
+    const terrain=getWorldTerrainIndex(Math.floor(x),Math.floor(z),G.worldLayer);
+    const rockKind=G.worldLayer==='surface'&&terrain===6?'snow':G.worldLayer==='surface'&&terrain===5?'desert':String(Math.floor(hash2(rock.x,rock.y)*2)%2);
+    if(!rock.ore && !rock.spike && window.KenneyMeshRenderer && KenneyMeshRenderer.push('rock',rockKind,x,base,z,1.18,hash2(rock.x,rock.y)*6.28,{low:Math.hypot(x-player.x/TILE,z-player.y/TILE)>=12})){
       propShadow(x,z,base,1.2,.24);return;
     }
     const oreColor = rock.ore && ITEMS[rock.ore] ? rgb(ITEMS[rock.ore].color) : null;
@@ -1073,7 +1092,7 @@
   function drawBush(bush){
     const x = bush.x / TILE, z = bush.y / TILE;
     const base = groundAt(bush.x, bush.y);
-    if(Math.hypot(x-player.x/TILE,z-player.y/TILE)<15 && window.KenneyMeshRenderer && KenneyMeshRenderer.push('bush',bush.berries?'berries':'default',x,base,z,1.04,hash2(bush.x,bush.y)*6.28)){
+    if(window.KenneyMeshRenderer && KenneyMeshRenderer.push('bush',bush.berries?'berries':'default',x,base,z,1.04,hash2(bush.x,bush.y)*6.28,{low:Math.hypot(x-player.x/TILE,z-player.y/TILE)>=12})){
       propShadow(x,z,base,.95,.2);return;
     }
     modelAt(x, z, base, 0, 1);
@@ -1232,16 +1251,21 @@
   function drawVillageHouse(house){
     const x = house.x / TILE, z = house.y / TILE;
     const base = groundAt(house.x, house.y);
+    const yaw=house.yaw||0;
     if(window.KenneyMeshRenderer && Math.hypot(x-player.x/TILE,z-player.y/TILE)<18){
-      const decor=[['barrel',-1.65,1.0,.75],['crate',1.65,1.0,.65],['lamp',-1.65,-1.0,1.8],['well',1.8,-1.5,.95]];
-      const d=decor[Math.floor(hash2(house.x,house.y)*decor.length)%decor.length];
-      KenneyMeshRenderer.push('prop',d[0],x+d[1],groundAt(house.x+d[1]*TILE,house.y+d[2]*TILE),z+d[2],d[3],0);
+      // Side/back decoration only: never place barrels, crates or wells in the doorway.
+      const d=[['barrel',-1.82,-1.0,.75],['crate',1.82,-1.0,.65],['lamp',-1.82,-1.0,1.8],['crate',1.82,-1.0,.75]][house.type%4];
+      const c=Math.cos(yaw),sn=Math.sin(yaw),dx=d[1]*c-d[2]*sn,dz=d[1]*sn+d[2]*c;
+      const wx=house.x+dx*TILE,wy=house.y+dz*TILE;
+      if(!villageStreetAt(wx,wy)&&!villageHouses.some(h=>h!==house&&villageHouseContains(h,wx,wy,TILE*.45)))KenneyMeshRenderer.push('prop',d[0],x+dx,groundAt(wx,wy),z+dz,d[3],yaw);
     }
-    if(window.KenneyMeshRenderer && KenneyMeshRenderer.push('house','default',x,base,z,3.4,0)){
-      propShadow(x,z,base,2.8,0.22);
-      return;
+    // Paved front steps link the doorway to the cross, with no solid collision.
+    modelAt(x,z,base,yaw,1);resetO();O.top=CELL.cobble;O.side=CELL.cobble;
+    lbox(0,.025,2.05,1.20,.05,1.5,rgb('#d8c7b4'));
+    if(window.KenneyMeshRenderer && KenneyMeshRenderer.push('house',String(house.type%3),x,base,z,3.4,yaw)){
+      propShadow(x,z,base,2.8,0.22);return;
     }
-    modelAt(x, z, base, 0, 1);
+    modelAt(x,z,base,yaw,1);
     resetO(); O.light = 0.95;
     lbox(0, 1.1, 0, 2.6, 2.2, 2.4, rgb('#b08b52'));
     resetO(); O.light = 0.85;
@@ -1260,7 +1284,7 @@
     const x = villager.x / TILE, z = villager.y / TILE;
     const base = groundAt(villager.x, villager.y);
     const yaw = facingYaw(player.x - villager.x, player.y - villager.y);
-    if(window.KenneyMeshRenderer && KenneyMeshRenderer.push('villager','default',x,base,z,1.82,yaw)){
+    if(window.KenneyMeshRenderer && KenneyMeshRenderer.push('villager',String(villager.role??(villager.job==='农夫'?0:villager.job==='采集商'?1:2)),x,base,z,1.82,yaw)){
       shadow(x,z,base,0.85,0.20);
       return;
     }
@@ -1355,14 +1379,13 @@
     pushCube(opaque, x + 0.45, base + 0.1, z, 0.2, 0.5, 0.9, rgb('#6d6862'), O);
     resetO(); O.emiss = 0.6 + Math.sin(now() * 3) * 0.15;
     pushCube(opaque, x, base - 0.1, z, 0.9, 0.04, 0.9, frame, O);
-    // 发光光柱：远远就能看见洞口
-    resetO(); O.emiss = 0.85;
-    for (let i = 0; i < 5; i++){
-      const t = i / 5;
-      pushCube(opaque, x, base + 0.5 + i * 0.6, z, 0.36 - t * 0.2, 0.52, 0.36 - t * 0.2, frame, O);
-    }
-    resetO(); O.emiss = 1;
-    pushCube(opaque, x, base + 3.5 + Math.sin(now() * 2) * 0.12, z, 0.28, 0.28, 0.28, frame, O);
+    // Freestanding stone arch, open center; entrance is a clearly visible landmark.
+    resetO();O.top=CELL.stone;O.side=CELL.stone;O.light=.95;
+    for(const side of [-1,1]){pushCube(opaque,x+side*.86,base+.87,z,.42,1.75,.48,rgb('#82786c'),O);pushCube(opaque,x+side*.86,base+.12,z,.66,.25,.68,rgb('#a29782'),O);}
+    pushCube(opaque,x,base+1.92,z,2.12,.40,.55,rgb('#938574'),O);
+    resetO();O.emiss=.65;pushCube(opaque,x,base+1.74,z-.015,1.1,.1,.46,frame,O);
+    resetO();O.emiss=.15;for(let i=0;i<3;i++)pushCube(opaque,x,base+.04+i*.055,z+.78-i*.25,1.35,.1,.32,rgb('#756758'),O);
+
   }
 
   function drawEnemy(enemy){
@@ -1378,9 +1401,13 @@
     const isBrute = enemy.type === 'brute';
     const isSpitter = enemy.type === 'spitter';
     const scale = enemy.boss ? 1.55 : isBrute ? 1.22 : isWarden ? 1.12 : enemy.fast ? 0.78 : 1;
-    const enemyVisual = isWarden?'skeleton':isSpitter?'creeper':enemy.fast?'spider':'zombie';
+    const enemyVisual=enemy.boss||isKnight||isWarden||isBrute?(isWarden?'skeleton':isBrute?'puglin':'zombie'):
+      isSpitter?(G.inCave?'snake_angry':'wasp'):enemy.fast?(G.inCave?'spider':'rat'):(G.inCave?'snake':'frog');
+    const creature=['snake','snake_angry','wasp','spider','rat','frog'].includes(enemyVisual);
+    const elapsed=Number.isFinite(enemy.visualAttackTime)?G.time-enemy.visualAttackTime:999;
+    const attack=elapsed>=0&&elapsed<.7;
     if(window.KenneyMeshRenderer && KenneyMeshRenderer.has('enemy',enemyVisual) &&
-       KenneyMeshRenderer.push('enemy',enemyVisual,x,base,z,1.8*scale,yaw)){
+       KenneyMeshRenderer.push('enemy',enemyVisual,x,base,z,(creature?1.35:1.8)*scale,yaw,creature&&dist<TILE*12?{clip:attack?'attack':enemyVisual==='wasp'?'flying':enemyVisual==='frog'?'jump':enemyVisual==='rat'?'run':'walk',clock:attack?elapsed:G.time+(enemy.wobble||0)*.03,once:attack}:{})){
       shadow(x,z,base,0.9*scale,0.22);
       return;
     }
@@ -1466,13 +1493,26 @@
     return { body: rgb('#9b6157'), head: rgb('#86534c'), leg: rgb('#59403a'), beak: rgb('#62433d') };
   }
 
+  function animalRenderYaw(animal){
+    const angle=Number.isFinite(animal.facing)?animal.facing:(Number.isFinite(animal.direction)?animal.direction:0);
+    return facingYaw(Math.cos(angle),Math.sin(angle));
+  }
+
   function drawAnimal(animal, isPet){
     const x = animal.x / TILE, z = animal.y / TILE;
     const base = animal.type === 'duck' ? 0.93 + Math.sin(animal.wobble || 0) * 0.025 : groundAt(animal.x, animal.y);
     const palette = animalPalette(animal.type);
-    const yaw = facingYaw(Math.cos(animal.facing || animal.direction || 0), Math.sin(animal.facing || animal.direction || 0));
+    const yaw = animalRenderYaw(animal);
     const scale = (animal.age < 1 ? 0.62 : 1) * (animal.type === 'chicken' || animal.type === 'duck' ? 0.8 : 1);
     const gait = animal.walking ? Math.sin(animal.wobble || 0) : 0;
+    const farmModel=['sheep','boar','cow','horse','llama','pug','zebra'].includes(animal.type),distance=Math.hypot(x-player.x/TILE,z-player.y/TILE);
+    const farmScale=({cow:1.75,horse:1.85,llama:1.55,pug:.8,zebra:1.75,sheep:1.25,boar:1.25})[animal.type]||.82;
+    if(window.KenneyMeshRenderer&&(farmModel||distance<16)&&KenneyMeshRenderer.push('animal',animal.type,x,base+(farmModel?0:Math.abs(gait)*.025),z,scale*farmScale,yaw+((farmModel||animal.type==='duck'||animal.type==='chicken')?0:Math.PI),farmModel&&distance<12?{clip:animal.walking?'walk':'idle',clock:G.time+(animal.wobble||0)*.09}:{})){
+      modelAt(x,z,base,yaw,scale);
+      if(animal.love>0){resetO();O.emiss=.6;lbox(0,1.05,0,.12,.12,.12,rgb('#ef8195'));}
+      if(animal.tamed||isPet){resetO();O.emiss=.18;lbox(0,.72,0,.15,.09,.15,rgb('#e5b84f'));}
+      shadow(x,z,base,.9*scale,.22);return;
+    }
     modelAt(x, z, base, yaw, scale);
     if (animal.type === 'duck'){
       resetO(); O.light = 1;
@@ -1601,6 +1641,33 @@
     const chargeNeed = (((ITEMS[p.weapon] || {}).chargeTime) || 1.1) * 1000;
     const drawBack = p.chargeStart ? Math.min(1, (performance.now() - p.chargeStart) / chargeNeed) : 0;
 
+    const variant=String(Number.isInteger(p.modelVariant)?p.modelVariant:0);
+    const importedY=base+(p.jumpHeight||0)+bob;
+    const importedScale=variant==='0'||variant==='2'?1.52:1.82;
+    const heldAnimated=selectedHeldItemId();
+    const anim=window.PlayerAnimation&&PlayerAnimation.update(p,Number(variant),ITEMS[heldAnimated],performance.now()/1000);
+    const animY=base+(p.jumpHeight||0);
+    if(anim&&window.KenneyMeshRenderer&&KenneyMeshRenderer.pushAnimated(variant,anim,x,animY,z,importedScale,yaw)){
+      const c=Math.cos(yaw),sn=Math.sin(yaw),h=anim.hand;
+      const hx=h[0]*importedScale,hy=h[1]*importedScale,hz=h[2]*importedScale;
+      if(heldAnimated&&ITEMS[heldAnimated]){
+        if(!KenneyMeshRenderer.push('weapon',heldAnimated,x+hx*c-hz*sn,animY+hy,z+hx*sn+hz*c,.72,yaw+punch*.85)){
+          modelAt(x,z,animY,yaw,1);resetO();lbox(hx,hy,hz,.15,.23,.25,rgb(ITEMS[heldAnimated].color||'#bba77b'));
+        }
+      }
+      shadow(x,z,base,.85,.25);return;
+    }
+    if(window.KenneyMeshRenderer&&(KenneyMeshRenderer.push('player',variant,x,importedY,z,importedScale,yaw)||KenneyMeshRenderer.push('playerFallback',variant,x,importedY,z,importedScale,yaw))){
+      modelAt(x,z,importedY,yaw,1);
+      const held=selectedHeldItemId();
+      if(held&&ITEMS[held]){
+        const c=Math.cos(yaw),sn=Math.sin(yaw),hx=-.31,hz=.16+punch*.22;
+        if(!KenneyMeshRenderer.push('weapon',held,x+hx*c-hz*sn,importedY+.75,z+hx*sn+hz*c,.72,yaw)){
+          resetO();lbox(hx,.83,hz,.15,.23,.25,rgb(ITEMS[held].color||'#bba77b'));
+        }
+      }
+      shadow(x,z,base,.85,.25);return;
+    }
     modelAt(x, z, base + (p.jumpHeight || 0) + bob, yaw, 1);
     // 模型部件
     resetO(); O.light = 0.94;
@@ -1739,10 +1806,42 @@
   /* ══════════════════════════════════════════════════
      场景构建
      ══════════════════════════════════════════════════ */
+  function drawGroundCover(view,px,pz){
+    if(!window.KenneyMeshRenderer||G.worldLayer!=='surface')return;
+    const radius=Math.min(13,Math.max(7,Math.floor(view*.46))),cx=Math.floor(px),cz=Math.floor(pz);
+    const key=[G.worldSeed,G.mapId||'',cx,cz,radius].join(':');
+    if(S.coverKey!==key){
+      const candidates=[];
+      for(let z=cz-radius;z<=cz+radius;z++)for(let x=cx-radius;x<=cx+radius;x++){
+        const dist=Math.hypot(x+.5-px,z+.5-pz);if(dist>radius)continue;
+        const t=getWorldTerrainIndex(x,z,'surface');if(![0,1,2,5,6].includes(t))continue;
+        const h=hash2(x*41+(G.worldSeed||0),z*53-79);if(h>(t===1?.34:t===2?.14:.27))continue;
+        const v=hash2(x*37+23,z*17-12),kind=t===6?'frost':t===5?(v<.48?'cactus':'aloe'):t===2?'pebble':v<.44?'grass':v<.61?'tallgrass':v<.76?'flower':v<.87?'fern':v<.95?'clover':'mushroom';
+        const xx=x+.2+hash2(x+37,z-13)*.6,zz=z+.2+hash2(z+29,x-23)*.6;
+        candidates.push({x:xx,z:zz,kind,dist,scale:(kind==='cactus'?.95:kind==='aloe'?.4:kind==='frost'?.24:kind==='pebble'?.23:kind==='flower'?.42:kind==='fern'?.55:kind==='mushroom'?.3:kind==='clover'?.26:kind==='tallgrass'?.46:.30)*(.8+v*.4),yaw:v*6.28});
+      }
+      S.coverKey=key;S.coverCandidates=candidates.sort((a,b)=>a.dist-b.dist);
+    }
+    const occupied=new Set();
+    for(const list of [trees,rocks,bushes,placedBlocks,machines,farmPlots,torches])for(const o of list)occupied.add(Math.floor(o.x/TILE)+','+Math.floor(o.y/TILE));
+    const budget=view<=20?55:90;let count=0;
+    for(const c of S.coverCandidates){
+      if(count>=budget)break;
+      if(occupied.has(Math.floor(c.x)+','+Math.floor(c.z))||villageGradedAt(c.x*TILE,c.z*TILE)||villageHouseBlocked(c.x*TILE,c.z*TILE,4))continue;
+      if(villagers.some(v=>Math.hypot(v.x/TILE-c.x,v.y/TILE-c.z)<.75))continue;
+      const roll=hash2(Math.floor(c.x)*23+5,Math.floor(c.z)*37-7);
+      const variants={grass:['grass_1','grass_2'],tallgrass:['grass_2'],flower:['flower_1','flower_2','flower_3','flower_4','flower_5','flower_6'],fern:['bush_1','bush_2','bush_3','bush_4','bush_5'],clover:['grass_1','flower_5'],mushroom:['mashroom_1','mashroom_2','mashroom_3','mashroom_4'],pebble:['stones_1','stone_2','stone_3']};
+      const list=variants[c.kind],kind=list&&c.dist<9?list[Math.floor(roll*list.length)]:c.kind;
+      const base=groundAt(c.x*TILE,c.z*TILE)+.006;
+      if(KenneyMeshRenderer.push('groundcover',kind,c.x,base,c.z,c.scale,c.yaw)||(kind!==c.kind&&KenneyMeshRenderer.push('groundcover',c.kind,c.x,base,c.z,c.scale,c.yaw)))count++;
+    }
+    S.stats.cover=count;
+  }
+
   function buildScene(camera, palette){
     opaque.n = 0;
     trans.n = 0;
-    if(window.KenneyMeshRenderer)KenneyMeshRenderer.startFrame();
+    if(window.KenneyMeshRenderer)KenneyMeshRenderer.startFrame(S.gl);
     S.groundCache.clear();
     S.stats.chunks = 0;
 
@@ -1767,7 +1866,7 @@
     }
     built.sort((a, b) => a.dist - b.dist);
     // 首帧限量创建较近区块，防止第一次进入 3D 时卡顿；后续每帧渐进补充。
-    let budget = S.warmedUp ? 4 : 20;
+    let budget = S.warmedUp ? 2 : 8;
     for (const item of built){
       const key = layer + ':' + item.cx + ',' + item.cy;
       if (!S.chunks.has(key) && budget <= 0) continue;
@@ -1787,15 +1886,16 @@
     }
     S.warmedUp = true;
 
+    S.stats.cover=0;drawGroundCover(view,pxTile,pzTile);
     // 实体
     const maxDist = view + 6;
-    const near = (object) => Math.hypot(object.x / TILE - pxTile, object.y / TILE - pzTile) < maxDist;
-    for (const entrance of caveEntrances) if (near(entrance)) drawCaveEntrance(entrance);
+    const near = (object) => {const dx=object.x/TILE-pxTile,dz=object.y/TILE-pzTile;return dx*dx+dz*dz<maxDist*maxDist && (viewMode!=='first'||dx*dx+dz*dz<36||dx*camera.fwd[0]+dz*camera.fwd[2]>-3);};
+    for (const entrance of (G.inCave&&!G.mapId?(G.caveArrival?[G.caveArrival]:[]):caveEntrances)) if (near(entrance)) drawCaveEntrance(entrance);
     for (const plot of farmPlots) if (near(plot)) drawFarmPlot(plot);
     for (const torch of torches) if (near(torch)) drawTorch(torch);
-    // Keep the triangle budget bounded on integrated graphics; distant trees use the original voxel LOD.
+    // Keep a bounded full-mesh budget; distant trees use baked copies of the imported assets.
     const nearTrees=trees.filter(near).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y));
-    const detailBudget=(equip.viewDistance||28)<=20?5:10;
+    const detailBudget=(equip.viewDistance||28)<=20?3:5;
     S.detailTrees=new Set(nearTrees.filter(t=>Math.hypot(t.x-player.x,t.y-player.y)<18*TILE).slice(0,detailBudget));
     for (const tree of nearTrees) drawTree(tree);
     for (const rock of rocks) if (near(rock)) drawRock(rock);
@@ -1888,9 +1988,14 @@
     if (transparent) gl.depthMask(true);
   }
 
+  function celestialKind(){
+    if(!G||G.inCave||G.weather==='rain'||G.weather==='blizzard')return null;
+    if(G.dayTime>=.5)return 'moon';
+    return G.darkness>.35?null:'sun';
+  }
   function paintCelestialBody(gl,camera,palette){
-    if(!G||G.inCave||G.weather==='rain'||G.weather==='blizzard')return;
-    const isMoon=palette.sunDir[1]<0;
+    const kind=celestialKind();if(!kind)return;
+    const isMoon=kind==='moon';
     const dir=isMoon?palette.sunDir.map(v=>-v):palette.sunDir;
     if(dir[1]<0.035)return;
     const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -1948,7 +2053,8 @@
       // 雾从「相机到玩家的距离」之外才开始，否则近处角色也会被雾吞掉
       const fogNear = Math.max(6, camera.dist * 0.92 + viewDist * 0.3);
       const fogFar = Math.max(fogNear + 6, camera.dist + viewDist + 6);
-      const fogDensity = fogStrength / Math.max(4, fogFar - fogNear);
+      const weatherFog=G.inCave?0:G.weather==='blizzard'?.65:G.weather==='rain'?.35:0;
+      const fogDensity = (fogStrength+weatherFog) / Math.max(4, fogFar - fogNear);
       const lightPos = new Float32Array(MAX_LIGHTS * 3);
       const lightPower = new Float32Array(MAX_LIGHTS);
       for (let i = 0; i < MAX_LIGHTS; i++){
@@ -1981,13 +2087,14 @@
       if(window.KenneyMeshRenderer){
         // 可选三角网格渲染，失败时保持原游戏与旧角色模型可玩。
         try{
-          KenneyMeshRenderer.draw(gl,camera.vp,camera.eye,palette.fogColor,S.inst,S.time,palette);
+          KenneyMeshRenderer.draw(gl,camera.vp,camera.eye,palette.fogColor,S.inst,S.time,palette,{pos:lightPos,power:lightPower,count:lights.length,fogNear,fogDensity});
           S.stats.draws+=KenneyMeshRenderer.stats.draws;
         }catch(err){console.warn('[Kenney] mesh fallback:',err);}
       }
       // Restore voxel shader, atlas and culling before drawing translucent water/shadows.
       gl.useProgram(S.prog);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,S.tex);gl.enable(gl.CULL_FACE);
       if (equip.water !== false) drawBatch(trans, true);
+      try{drawFirstPersonModel(gl,camera,palette);}catch(err){S.firstPersonModel=false;console.warn('[First person] weapon model fallback',err);}
       S.stats.lights = lights.length;
       return true;
     }catch(error){
@@ -2001,6 +2108,24 @@
   /* ══════════════════════════════════════════════════
      投影 / 拾取
      ══════════════════════════════════════════════════ */
+  function drawFirstPersonModel(gl,camera,palette){
+    S.firstPersonModel=false;
+    if(viewMode!=='first'||panel||!window.KenneyMeshRenderer)return;
+    const id=hotbar[selectedHotbar], item=ITEMS[id];const armed=!!(id&&item&&inv[id]>0&&KenneyMeshRenderer.has('weapon',id));
+    const gait=clamp(Math.hypot(player.vx||0,player.vy||0)/Math.max(1,player.speed||84),0,1);
+    const swing=player.swing>0?Math.sin(clamp(1-player.swing/ATTACK_ANIM_DURATION,0,1)*Math.PI):0;
+    const x=.64+Math.sin(player.walkPhase*2.1)*.025*gait-swing*.36,y=-.65+Math.cos(player.walkPhase*2.1)*.023*gait-swing*.13,z=-1.04+swing*.16;
+    KenneyMeshRenderer.startFrame(gl);
+    const hand=KenneyMeshRenderer.push('viewhand','default',x+.08,y-.23,z+.025,.75,-.28+swing*1.4);
+    const weapon=armed&&KenneyMeshRenderer.push('weapon',id,x,y,z,.77,-.28+swing*1.4);
+    if(!hand&&!weapon)return;
+    gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
+    const projection=perspective(mat4(),CAM.fov,W/H,.035,5);
+    const ambient=palette.ambient.map(v=>Math.max(.23,v));
+    KenneyMeshRenderer.draw(gl,projection,[0,0,0],palette.fogColor,S.inst,S.time,{ambient,sun:palette.sun,sunDir:[.4,.8,.4]},{fogNear:100,fogDensity:0});
+    S.firstPersonModel=!!(weapon||!id||!inv[id]);S.stats.draws+=KenneyMeshRenderer.stats.draws;
+  }
+
   function ensureCamera(){
     if (!S.cam) updateCamera();
     return S.cam;
@@ -2026,8 +2151,46 @@
     };
   }
 
+  function rayBox(origin,dir,lo,hi,maxT){
+    let enter=0,exit=maxT;
+    for(let a=0;a<3;a++){
+      if(Math.abs(dir[a])<1e-8){if(origin[a]<lo[a]||origin[a]>hi[a])return Infinity;continue;}
+      let t1=(lo[a]-origin[a])/dir[a],t2=(hi[a]-origin[a])/dir[a];if(t1>t2)[t1,t2]=[t2,t1];
+      enter=Math.max(enter,t1);exit=Math.min(exit,t2);if(enter>exit)return Infinity;
+    }
+    return enter;
+  }
+  function pickFirstPerson(camera,dir){
+    const origin=camera.eye, maxT=5.5;
+    let nearest=maxT,entity=null,groundHit=false;
+    // Terrain ray marching includes dungeon walls and the real height of the tile under the cursor.
+    for(let t=.06;t<=maxT;t+=.10){
+      const wx=(origin[0]+dir[0]*t)*TILE,wz=(origin[2]+dir[2]*t)*TILE,y=origin[1]+dir[1]*t;
+      const floor=groundAt(wx,wz),wall=G.worldLayer==='cave'&&isDungeonBlocked(wx,wz,0);
+      if(y<=floor||wall){nearest=t;groundHit=true;break;}
+    }
+    const test=(list,radius,height)=>{
+      for(const o of list){
+        if(Math.hypot(o.x-player.x,o.y-player.y)>TILE*8)continue;
+        const x=o.x/TILE,z=o.y/TILE,y=groundAt(o.x,o.y),r=typeof radius==='function'?radius(o):radius,h=typeof height==='function'?height(o):height;
+        const t=rayBox(origin,dir,[x-r,y,z-r],[x+r,y+h,z+r],nearest);
+        if(t<nearest){nearest=t;entity=o;groundHit=false;}
+      }
+    };
+    if(G.worldLayer==='surface')test(villageHouses,VILLAGE_HOUSE_HALF,3.6);
+    test(placedBlocks,.52,1.05);test(machines,.58,1.65);test(trees,.38,5);test(rocks,.65,1.25);test(bushes,.60,.8);
+    test(enemies,o=>Math.max(.30,(o.r||6)/TILE),o=>o.boss?3.0:1.8);test(animals,.46,1.25);test(pets,.43,1.25);
+    if(G.worldLayer==='surface')test(villagers,.43,1.85);
+    test(chests,.48,.75);test(ruins,.65,1.3);test(torches,.43,1.05);test(caveEntrances,.72,.65);test(farmPlots,.47,.45);
+    if(entity)return {x:entity.x,y:entity.y,entity};
+    if(groundHit)return {x:(origin[0]+dir[0]*nearest)*TILE,y:(origin[2]+dir[2]*nearest)*TILE};
+    // Looking above the horizon still aims along the horizontal facing, never at one's own feet.
+    const len=Math.hypot(dir[0],dir[2])||1;
+    return {x:player.x+dir[0]/len*TILE*5,y:player.y+dir[2]/len*TILE*5};
+  }
+
   function pick(screenX, screenY){
-    const camera = ensureCamera();
+    const camera = viewMode==='first'?updateFirstPersonCamera():ensureCamera();
     const tanHalf = Math.tan(CAM.fov / 2);
     const ndcX = (screenX / W) * 2 - 1;
     const ndcY = 1 - (screenY / H) * 2;
@@ -2038,6 +2201,7 @@
     ];
     const len = Math.hypot(dir[0], dir[1], dir[2]) || 1;
     dir[0] /= len; dir[1] /= len; dir[2] /= len;
+    if(viewMode==='first')return pickFirstPerson(camera,dir);
     const planeY = groundAt(player.x, player.y) + 0.02;
     if (Math.abs(dir[1]) < 0.0001) return { x:player.x, y:player.y };
     const t = (planeY - camera.eye[1]) / dir[1];
@@ -2049,7 +2213,7 @@
 
   function aimPoint(screenX, screenY){
     const equip = gfx();
-    if (!equip.aimAssist) return pick(screenX, screenY);
+    if (viewMode==='first'||!equip.aimAssist) return pick(screenX, screenY);
     let best = null, bestDist = 22;
     const test = (list) => {
       for (const object of list){
@@ -2088,7 +2252,7 @@
 
   function invalidate(){
     S.chunks.clear();
-    S.warmedUp = false;
+    S.warmedUp = false; S.coverKey=null; S.fpGround=undefined; S.cam=null;
   }
 
   function orbitCamera(dx, dy){
@@ -2104,8 +2268,8 @@
 
   /* 第一人称：鼠标转动视角 */
   function lookBy(dx, dy){
-    look.yaw -= (dx || 0) * 0.0026;
-    look.pitch = clamp(look.pitch + (dy || 0) * 0.0022, -1.25, 1.2);
+    look.yaw = ((look.yaw-clamp(dx||0,-160,160)*.0021+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
+    look.pitch = clamp(look.pitch + clamp(dy||0,-160,160)*.0020, -1.43, 1.43);
   }
 
   function setViewMode(mode){
@@ -2117,7 +2281,7 @@
         : (S.cam ? S.cam.yaw + Math.PI : Math.PI * 0.25);
       look.yaw = facing;
       look.pitch = 0.16;
-      orbit.yaw = 0; orbit.pitch = 0;
+      orbit.yaw = 0; orbit.pitch = 0; S.fpGround=undefined; S.fpClock=0;
     } else {
       orbit.pitch = 0;
     }
@@ -2153,6 +2317,8 @@
     viewMode(){ return viewMode; },
     firstPerson(){ return viewMode === 'first' && active(); },
     lookState(){ return { ...look }; },
+    firstPersonModel(){return S.firstPersonModel===true;},
+    _testAnimalYaw:animalRenderYaw, _testDrawAnimal:drawAnimal, _testCollectLights:collectLights, _testRayBox:rayBox, _testPickFirstPerson:pickFirstPerson, _testDayPalette:dayPalette, _testCelestialKind:celestialKind,
     cameraYaw(){
       if (viewMode === 'first') return look.yaw + orbit.yaw + Math.PI;
       return (S.cam ? S.cam.yaw : cameraBase().yaw + orbit.yaw);

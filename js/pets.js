@@ -1,8 +1,8 @@
 'use strict';
 
 const MAX_PETS = 3;
-const PET_MAX_HP = Object.freeze({boar:50,sheep:40,duck:25,chicken:20});
-const PET_DAMAGE_REDUCTION = Object.freeze({boar:0.5,sheep:0.4,duck:0.3,chicken:0.3});
+const PET_MAX_HP = Object.freeze({boar:50,sheep:40,duck:25,chicken:20,cow:50,horse:50,llama:40,pug:25,zebra:45});
+const PET_DAMAGE_REDUCTION = Object.freeze({boar:0.5,sheep:0.4,duck:0.3,chicken:0.3,cow:.5,horse:.4,llama:.4,pug:.3,zebra:.4});
 
 function normalizePetHealth(pet){
   const maxHp=PET_MAX_HP[pet.type];

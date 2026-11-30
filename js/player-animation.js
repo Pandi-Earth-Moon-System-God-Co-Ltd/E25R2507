@@ -1,0 +1,13 @@
+'use strict';
+/* UAL1/UAL2 authored clips, retargeted offline to the four outfit rigs. */
+(function(){
+ const N=23*12,loops=new Set(['idle','walk','run','jumpAir','chop']);
+ const decoded=new WeakMap();let current=null;
+ function floats(base64){const b=atob(base64),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Float32Array(a.buffer);}
+ function sample(clip,seconds,out){let a=decoded.get(clip);if(!a){a=floats(clip.m);decoded.set(clip,a);}const f=Math.max(0,Math.min(clip.frames-1,seconds/clip.duration*(clip.frames-1))),i=Math.floor(f),j=Math.min(i+1,clip.frames-1),t=f-i;for(let k=0;k<N;k++)out[k]=a[i*N+k]*(1-t)+a[j*N+k]*t;return out;}
+ function choose(p,item,air,landing){if(p.swing>0){if(item&&item.firearm)return 'shoot';if(item&&item.icon==='sword')return 'sword';if(item&&item.kind==='tool')return 'chop';if(item&&item.icon==='staff')return 'cast';return 'punch';}if(air)return p.jumpVelocity>2.5?'jumpStart':'jumpAir';if(landing)return 'land';if(p.chargeStart)return 'aim';if(Math.hypot(p.vx||0,p.vy||0)>5)return p.sprinting?'run':'walk';return 'idle';}
+ function update(p,variant,item,clock){const model=(window.PlayerAnimationAssets||[])[variant];if(!model)return null;let a=current;if(!a||a.player!==p||a.model!==model){a=current={player:p,model,last:clock,state:'idle',time:0,air:false,landUntil:0,swing:0,pose:new Float32Array(N),target:new Float32Array(N),from:new Float32Array(N),blend:1};sample(model.clips.idle,0,a.pose);}const dt=Math.max(0,Math.min(.10,clock-a.last));a.last=clock;const air=(p.jumpHeight||0)>.015||(p.jumpVelocity||0)>0;if(a.air&&!air)a.landUntil=clock+.20;a.air=air;
+ const state=choose(p,item,air,clock<a.landUntil),restart=p.swing>a.swing+.025;a.swing=p.swing||0;if(state!==a.state||restart){a.from.set(a.pose);a.blend=0;a.state=state;a.time=0;}a.time+=dt;const clip=model.clips[state];let time=a.time;if(['punch','sword','chop','shoot','cast'].includes(state)){const dur=state==='shoot'?.10:.28;time=clip.duration*Math.max(0,Math.min(1,1-(p.swing||0)/dur));}else if(state==='jumpStart')time=Math.min(clip.duration,a.time*4);else if(state==='land')time=Math.min(clip.duration,a.time*5);else if(loops.has(state))time%=clip.duration;else time=Math.min(clip.duration,time);sample(clip,time,a.target);a.blend=Math.min(1,a.blend+dt/(restart?.045:.11));const t=a.blend*a.blend*(3-2*a.blend);for(let k=0;k<N;k++)a.pose[k]=a.from[k]*(1-t)+a.target[k]*t;
+ const b=model.bones.indexOf('hand_r')*12,h=model.hand,m=a.pose;const hand=[0,1,2].map(i=>m[b+i*4]*h[0]+m[b+i*4+1]*h[1]+m[b+i*4+2]*h[2]+m[b+i*4+3]);return {model,pose:a.pose,state,hand};}
+ window.PlayerAnimation={update,sample,choose,floats,reset:()=>{current=null;}};
+})();

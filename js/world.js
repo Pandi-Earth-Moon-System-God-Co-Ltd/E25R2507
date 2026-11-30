@@ -166,19 +166,32 @@ function worldChunkKeyAt(x,y,layer=G&&G.worldLayer||'surface'){
   return worldChunkKey(Math.floor(x/CHUNK_SIZE),Math.floor(y/CHUNK_SIZE),layer);
 }
 
-// Each 16x16 sector has a seed-dependent room and four aligned, three-tile corridors.
-// Coordinates are absolute: no seams, including negative chunks. Custom maps are unchanged.
+// V7: continuous backbone routes with seeded branches; old saves keep their exact topology.
+function dungeonLegacy(){return !!(G&&G.dungeonLayout===1);}
 function dungeonRoom(cx,cy){
   const seed=activeWorldSeed;
   return {cx,cy,rx:3+Math.floor(hash2(cx*31+seed,cy*17-seed)*3),
     ry:3+Math.floor(hash2(cx*41-seed,cy*29+seed)*3),
     x:(cx*CHUNK_TILES+8.5)*TILE,y:(cy*CHUNK_TILES+8.5)*TILE};
 }
+function dungeonEdge(cx,cy,dx,dy){
+  if(dungeonLegacy())return true;
+  const mod=(n,m)=>((n%m)+m)%m;
+  const x=Math.min(cx,cx+dx),y=Math.min(cy,cy+dy),seed=activeWorldSeed;
+  if(dx){return mod(cy,4)===0||hash2(x*83+seed,y*47-seed)<.18;}
+  // Every room is connected to a main horizontal corridor; vertical spines connect those corridors.
+  if(mod(cx,4)===0)return true;
+  return mod(y,4)!==1||hash2(x*59-seed,y*97+seed)<.12;
+}
 function dungeonWallAt(tx,ty){
   const cx=Math.floor(tx/CHUNK_TILES),cy=Math.floor(ty/CHUNK_TILES);
   const room=dungeonRoom(cx,cy),lx=tx-cx*CHUNK_TILES,ly=ty-cy*CHUNK_TILES;
-  const dx=Math.abs(lx-8),dy=Math.abs(ly-8);
-  return !(dx<=1||dy<=1||(dx<=room.rx&&dy<=room.ry));
+  const dx=lx-8,dy=ly-8;
+  if(Math.abs(dx)<=room.rx&&Math.abs(dy)<=room.ry)return false;
+  const width=1;
+  if(Math.abs(dy)<=width&&dungeonEdge(cx,cy,Math.sign(dx),0))return false;
+  if(Math.abs(dx)<=width&&dungeonEdge(cx,cy,0,Math.sign(dy)))return false;
+  return true;
 }
 function isDungeonBlocked(x,y,radius=0){
   if(!G||!G.inCave||G.mapId)return false;
@@ -191,19 +204,30 @@ function dungeonSafePosition(x,y){
   const room=dungeonRoom(Math.floor(x/CHUNK_SIZE),Math.floor(y/CHUNK_SIZE));
   return {x:room.x,y:room.y};
 }
+const dungeonPathCache=new Map();
 function dungeonWaypoint(x,y,tx,ty){
   const cx=Math.floor(x/CHUNK_SIZE),cy=Math.floor(y/CHUNK_SIZE);
-  const destX=Math.floor(tx/CHUNK_SIZE),destY=Math.floor(ty/CHUNK_SIZE);
-  const r=dungeonRoom(cx,cy);
-  if(cx!==destX){
-    if(Math.abs(y-r.y)>4)return {x,y:r.y};
-    return {x:r.x+Math.sign(destX-cx)*CHUNK_SIZE,y:r.y};
+  const destX=Math.floor(tx/CHUNK_SIZE),destY=Math.floor(ty/CHUNK_SIZE),r=dungeonRoom(cx,cy);
+  if(cx===destX&&cy===destY)return {x:r.x,y:r.y};
+  const key=[activeWorldSeed,G.dungeonLayout,cx,cy,destX,destY].join(':');
+  let first=dungeonPathCache.get(key);
+  if(!dungeonPathCache.has(key)){
+  const dirs=[[1,0],[-1,0],[0,1],[0,-1]],queue=[[cx,cy,null]],seen=new Set([cx+','+cy]);
+  first=null;let best=Infinity;
+  for(let i=0;i<queue.length&&i<450;i++){
+    const [a,b,f]=queue[i],dist=Math.abs(a-destX)+Math.abs(b-destY);
+    if(f&&dist<best){best=dist;first=f;}if(!dist)break;
+    for(const [dx,dy] of dirs){const nx=a+dx,ny=b+dy,key=nx+','+ny;
+      if(Math.abs(nx-cx)>10||Math.abs(ny-cy)>10||seen.has(key)||!dungeonEdge(a,b,dx,dy))continue;
+      seen.add(key);queue.push([nx,ny,f||[dx,dy]]);
+    }
   }
-  if(cy!==destY){
-    if(Math.abs(x-r.x)>4)return {x:r.x,y};
-    return {x:r.x,y:r.y+Math.sign(destY-cy)*CHUNK_SIZE};
+  if(dungeonPathCache.size>=1024)dungeonPathCache.clear();
+  dungeonPathCache.set(key,first);
   }
-  return {x:r.x,y:r.y};
+  if(!first)return {x:r.x,y:r.y};
+  if(first[0])return Math.abs(y-r.y)>4?{x,y:r.y}:{x:r.x+first[0]*CHUNK_SIZE,y:r.y};
+  return Math.abs(x-r.x)>4?{x:r.x,y}:{x:r.x,y:r.y+first[1]*CHUNK_SIZE};
 }
 function dungeonLineClear(x,y,tx,ty){
   if(!G||!G.inCave||G.mapId)return true;
@@ -211,10 +235,28 @@ function dungeonLineClear(x,y,tx,ty){
   for(let i=0;i<=n;i++){const t=n?i/n:0;if(isDungeonBlocked(x+(tx-x)*t,y+(ty-y)*t))return false;}
   return true;
 }
+function villageDungeonEntrance(){
+  if(!G||G.mapId)return null;const c=villageCenter();if(!c)return null;
+  return {x:c.x+13*TILE,y:c.y,main:true};
+}
+function dungeonEntrancePlaza(x,y){const e=villageDungeonEntrance();return !!(e&&Math.abs(x-e.x)<=3*TILE&&Math.abs(y-e.y)<=2*TILE);}
+function ensureVillageDungeonEntrance(key){
+  const e=villageDungeonEntrance();if(!e||G.worldLayer!=='surface')return;
+  for(const list of [trees,rocks,bushes])for(let i=list.length-1;i>=0;i--)if(dungeonEntrancePlaza(list[i].x,list[i].y))list.splice(i,1);
+  if(worldChunkKeyAt(e.x,e.y,'surface')!==key)return;
+  for(let i=caveEntrances.length-1;i>=0;i--)if(caveEntrances[i].main||Math.hypot(caveEntrances[i].x-e.x,caveEntrances[i].y-e.y)<TILE*3)caveEntrances.splice(i,1);
+  caveEntrances.push({...e,_chunkKey:key});
+}
+function nearestDungeonEntrance(){
+  if(!G||!player||G.inCave)return null;
+  const main=villageDungeonEntrance(), candidates=main?[...caveEntrances,main]:caveEntrances;
+  let best=null,d=Infinity;for(const e of candidates){const n=Math.hypot(e.x-player.x,e.y-player.y);if(n<d){best=e;d=n;}}return best;
+}
 function getWorldTerrainIndex(tx,ty,layer=G&&G.worldLayer||'surface'){
   if(G&&G.mapId){
     if(tx<0||tx>=MAP_W||ty<0||ty>=MAP_H)return -1;
-    return worldTerrain[ty*MAP_W+tx]||0;
+    const t=worldTerrain[ty*MAP_W+tx]||0;
+    return layer==='surface'&&t!==4&&villageStreetAt((tx+.5)*TILE,(ty+.5)*TILE)?8:t;
   }
   const seed=activeWorldSeed;
   if(layer==='cave'){
@@ -223,6 +265,9 @@ function getWorldTerrainIndex(tx,ty,layer=G&&G.worldLayer||'surface'){
     if(Math.abs(lx-8)<=1||Math.abs(ly-8)<=1)return 3;
     return hash2(tx*13+seed,ty*19-seed)>0.67?2:3;
   }
+  const vx=(tx+.5)*TILE,vy=(ty+.5)*TILE;
+  if(villageStreetAt(vx,vy)||dungeonEntrancePlaza(vx,vy))return 8;
+  if(villageGradedAt(vx,vy))return 0;
   const detail=noise2(tx*2.3+seed*0.05,ty*2.3-seed*0.04,6)-0.5;
   const elevation=noise2(tx+seed*0.013,ty-seed*0.007,38)+detail*0.07;
   const moisture=noise2(tx+31+seed*0.021,ty-17,26)-detail*0.06;
@@ -250,7 +295,7 @@ function generateInfiniteChunk(cx,cy,layer){
       if(terrain===4)continue;
       if((terrain===0||terrain===1)&&detail>0.985)bushesInChunk.push({x,y,hp:2,r:5,shake:0,berries:true});
       const landmark=hash2(tx+seed*13,ty-seed*7);
-      if(Math.hypot(x-8,y-8)>96){
+      if(!villageGradedAt(x,y)&&Math.hypot(x-8,y-8)>96){
         if(landmark>0.9988)chestsInChunk.push({x,y,open:false});
         if(landmark<0.0007)ruinsInChunk.push({x,y,opened:false});
       }
@@ -278,7 +323,7 @@ function generateInfiniteChunk(cx,cy,layer){
   if(layer==='surface' && hash2(cx*19+seed,cy*23-seed)<0.095){
     const tx=xStart+Math.floor(hash2(cx*7+seed,cy*11)*CHUNK_TILES);
     const ty=yStart+Math.floor(hash2(cx*13-seed,cy*3)*CHUNK_TILES);
-    if(getWorldTerrainIndex(tx,ty,'surface')!==4)
+    if(!villageGradedAt((tx+.5)*TILE,(ty+.5)*TILE)&&!dungeonEntrancePlaza((tx+.5)*TILE,(ty+.5)*TILE)&&getWorldTerrainIndex(tx,ty,'surface')!==4)
       entrancesInChunk.push({x:tx*TILE+TILE/2,y:ty*TILE+TILE/2});
   }
   if(layer==='cave'&&hash2(cx*91+seed,cy*57-seed)<0.34){
@@ -299,7 +344,7 @@ function generateInfiniteChunk(cx,cy,layer){
     const tx=xStart+Math.floor(hash2(cx+41,cy+seed)*CHUNK_TILES);
     const ty=yStart+Math.floor(hash2(cx-17,cy-seed)*CHUNK_TILES);
     if(getWorldTerrainIndex(tx,ty,'surface')!==4){
-      const species=['chicken','sheep','boar'];
+      const species=['chicken','sheep','boar','cow','horse','llama','pug','zebra'];
       animalsInChunk.push({x:tx*TILE+TILE/2,y:ty*TILE+TILE/2,
         type:species[Math.floor(hash2(tx,ty)*species.length)],age:1,hp:3,love:0,
         breedCooldown:0,moveTimer:0,direction:hash2(ty,tx)*Math.PI*2,
@@ -323,7 +368,7 @@ function loadWorldChunk(key){
   const [cx,cy]=coords.split(',').map(Number);
   generateInfiniteChunk(cx,cy,layer);
   const state=G.chunkStates&&G.chunkStates[key];
-  if(!state)return;
+  if(!state){ensureVillageDungeonEntrance(key);return;}
   const lists=getWorldChunkEntityLists();
   for(const [name,objects] of Object.entries(state)){
     const list=lists[name];
@@ -339,6 +384,7 @@ function loadWorldChunk(key){
     }));
   }
   delete G.chunkStates[key];
+  ensureVillageDungeonEntrance(key);
 }
 
 function unloadWorldChunk(key){
@@ -371,14 +417,16 @@ function updateWorldChunks(){
     const [bx,by]=b.split(':')[1].split(',').map(Number);
     return Math.abs(ax-cx)+Math.abs(ay-cy)-Math.abs(bx-cx)-Math.abs(by-cy);
   });
-  const budget=G.inCave?3:missing.length;
+  const budget=G.inCave?3:(loadedChunkKeys.size===0?missing.length:Math.min(3,missing.length));
   for(const key of missing.slice(0,budget)){loadWorldChunk(key);loadedChunkKeys.add(key);}
+  if(missing.length)pruneVillageClutter();
 }
 
 function generateWorld(mapDefinition=null,worldSeed=137){
   grazedTiles=[];
   grazedTileLookup.clear();
   activeWorldSeed=Number.isInteger(worldSeed)?worldSeed:137;
+  dungeonPathCache.clear();
   loadedChunkKeys=new Set();
   if(mapDefinition){
     chests=[];
@@ -400,7 +448,7 @@ function returnToSurface(){
   const y=pos&&Number.isFinite(pos.y)?pos.y:entry?entry.y:player.y;
   G.worldLayer='surface';
   G.inCave=false;
-  delete G.caveReturn;
+  delete G.caveReturn;delete G.caveArrival;
   player.x=x;player.y=y;
   player.vx=0;player.vy=0;
   updateWorldChunks();
@@ -429,12 +477,13 @@ function tryUseCaveEntrance(){
   // 自定义有限地图的洞穴使用地图下半部分；无限世界则保留 X/Y。
   player.y=G.mapId?CAVE_LINE+TILE/2:entrance.entry.y;
   if(!G.mapId){const safe=dungeonSafePosition(player.x,player.y);player.x=safe.x;player.y=safe.y;}
+  G.caveArrival={x:player.x,y:player.y};
   player.vx=0;player.vy=0;
   try{
     updateWorldChunks();
     if(window.Pixel3D&&typeof Pixel3D.invalidate==='function')Pixel3D.invalidate();
     if(window.PixelSurvivalAudio)PixelSurvivalAudio.play('cave');
-    showToast('地下遗迹 · 沿走廊探索矿物与宝箱；按 F 撤离','#9cc8a0');
+    showToast('地下遗迹 · 出口附近 F 返回，F9 紧急撤离','#9cc8a0');
   }catch(error){
     console.error('[Pixel Survival] 进入洞穴失败，立即撤回',error);
     returnToSurface();
@@ -446,7 +495,7 @@ function tryUseCaveEntrance(){
 function spawnWildlife(){
   if(!G.mapId)return;
   animals=[];
-  const species=['chicken','sheep','boar'];
+  const species=['chicken','sheep','boar','cow','horse','llama','pug','zebra'];
   const seed=seedlessWorldOffset();
   for(let i=0;i<10;i++){
     const tx=5+Math.floor(hash2(i+73+seed,19)*46);
@@ -564,7 +613,7 @@ function reset(mapDefinition=null){
     weapon: null, armorId: null,
     equipment:{helmet:null,chestplate:null,leggings:null,boots:null},
     walkPhase: 0, invuln: 0, facing: 1, hurtFlash: 0,
-    sprinting: false, appearance:newPlayerAppearance(),
+    sprinting: false, appearance:newPlayerAppearance(), modelVariant:rndi(0,3),
   };
   cam = { x: player.x - W/2, y: player.y - H/2 };
   bagSlots = Array(BAG_SLOTS).fill(null);
@@ -572,7 +621,7 @@ function reset(mapDefinition=null){
   if(typeof resetCraftingState==='function')resetCraftingState();
   G = {
     time: 0, dayTime: 0.02, day: 1, dayLength:rules.dayLength||600,worldSeed,
-    worldLayer:mapDefinition&&player.y>=CAVE_LINE?'cave':'surface',
+    dungeonLayout:2,worldLayer:mapDefinition&&player.y>=CAVE_LINE?'cave':'surface',
     mapId:mapDefinition?mapDefinition.id:null,
     mapSnapshot:mapDefinition?JSON.parse(JSON.stringify(mapDefinition)):null,
     rules:{seasonDays:rules.seasonDays||8,hungerRate:rules.hungerRate===undefined?1:rules.hungerRate,
@@ -588,9 +637,10 @@ function reset(mapDefinition=null){
     tutorialWood: 0, tutorialSword: false, tutorialTorch: false, tutorialDone: [false,false,false,false], farmTech:0, energy:0,
     campMarker:null,
   };
+  generateVillage();
   if(mapDefinition)spawnWildlife();
   else updateWorldChunks();
-  generateVillage();
+  pruneVillageClutter();
   spawnTimer = 0; shake = 0;
   panel = null; characterReturnPanel=null; selectedRecipe = 0;
   devModeEnabled=false; devInvincible=false; devMaintainFullStatus=false;

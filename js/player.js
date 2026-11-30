@@ -20,11 +20,14 @@ function aimEntity(entity, wx, wy, radius, height){
 function useSelectedItem(){
   const id = hotbar[selectedHotbar];
   const it = ITEMS[id];
-  const {x:wx,y:wy}=screenToWorld(mouse.x,mouse.y);
-  const fire=torches.find(t=>t.kind==='campfire'&&aimEntity(t,wx,wy,TILE*.65,TILE*.8));
+  const target=screenToWorld(mouse.x,mouse.y),{x:wx,y:wy}=target;
+  const fp=!!(window.Pixel3D&&Pixel3D.firstPerson());
+  const matches=(entity,x,y,r,h)=>fp?target.entity===entity&&Math.hypot(entity.x-player.x,entity.y-player.y)<=TILE*5:aimEntity(entity,x,y,r,h);
+  if(fp&&villageHouses.includes(target.entity)){showToast('村舍 · 请与屋外的村民交易','#d8e0a0');return;}
+  const fire=torches.find(t=>t.kind==='campfire'&&matches(t,wx,wy,TILE*.65,TILE*.8));
   if(fire){interactCampfire(fire,id);return;}
   const villager=G.worldLayer==='surface'
-    ?villagers.find(entry=>aimEntity(entry,wx,wy,TILE*1.1,TILE*2.2)):null;
+    ?villagers.find(entry=>matches(entry,wx,wy,TILE*1.1,TILE*2.2)):null;
   if(villager){openVillageTrade(villager);return;}
   const water=findRiverWaterAt(wx,wy);
   if(water){
@@ -35,7 +38,7 @@ function useSelectedItem(){
     spawnParticles(water.x,water.y-3,'#83c7dc',5);
     return;
   }
-  const animal=animals.find(entry=>aimEntity(entry,wx,wy,TILE*1.0,TILE*1.4));
+  const animal=animals.find(entry=>matches(entry,wx,wy,TILE*1.0,TILE*1.4));
   if(animal){
     const wantsTame=keys['ShiftLeft']||keys['ShiftRight'];
     if(animal.age<1){showToast('幼年动物还太小，先让它长大','#d8e0a0');return;}
@@ -52,23 +55,23 @@ function useSelectedItem(){
     if(window.PixelSurvivalAudio)PixelSurvivalAudio.play('feed',id);
     return;
   }
-  const pet=pets.find(entry=>aimEntity(entry,wx,wy,TILE*1.0,TILE*1.2));
+  const pet=pets.find(entry=>matches(entry,wx,wy,TILE*1.0,TILE*1.2));
   if(pet){
     pet.mode='follow';
     showToast('宠物会持续跟随并协助战斗','#d8e0a0');
     return;
   }
-  const gate=placedBlocks.find(block=>block.type==='worldGate'&&aimEntity(block,wx,wy,TILE*1.2,TILE*1.6));
+  const gate=placedBlocks.find(block=>block.type==='worldGate'&&matches(block,wx,wy,TILE*1.2,TILE*1.6));
   if(gate){activateWorldGate(gate);return;}
-  const caveMouth = caveEntrances.find(entry => aimEntity(entry, wx, wy, TILE*1.4, TILE*1.4));
+  const caveMouth = caveEntrances.find(entry => matches(entry, wx, wy, TILE*1.4, TILE*1.4));
   if (caveMouth){ tryUseCaveEntrance(); return; }
-  const machine = machines.find(m => aimEntity(m,wx,wy,TILE*1.15,TILE*2));
+  const machine = machines.find(m => matches(m,wx,wy,TILE*1.15,TILE*2));
   if (machine){
     if(window.PixelSurvivalAudio)PixelSurvivalAudio.play('craft');
     panel='machine'; selectedMachine=machine; machinePanelTab='input'; machinePanelPage=0; clearInput();
     if(document.pointerLockElement===canvas&&document.exitPointerLock)document.exitPointerLock();
     return; }
-  const ruin=ruins.find(r=>!r.opened&&aimEntity(r,wx,wy,TILE*1.8,TILE*2));
+  const ruin=ruins.find(r=>!r.opened&&matches(r,wx,wy,TILE*1.8,TILE*2));
   if(ruin){openRuin(ruin);return;}
   const tx=Math.floor(wx/FARM_TILE)*FARM_TILE+FARM_TILE/2, ty=Math.floor(wy/FARM_TILE)*FARM_TILE+FARM_TILE/2;
   const targetPlot=farmPlots.find(p=>p.x===tx&&p.y===ty);
@@ -175,7 +178,7 @@ function placeBlock(id){
     showToast('太远了，靠近一点再建造', '#ffb060');
     return;
   }
-  if (torches.some(t=>t.kind==='campfire'&&t.x===bx&&t.y===by)||isDungeonBlocked(bx,by) || Math.hypot(bx - player.x, by - player.y) < 14 ||
+  if (torches.some(t=>t.kind==='campfire'&&t.x===bx&&t.y===by)||villageHouseBlocked(bx,by,TILE/2)||isDungeonBlocked(bx,by) || Math.hypot(bx - player.x, by - player.y) < 14 ||
       placedBlocks.some(b => b.x === bx && b.y === by) ||
       machines.some(m => m.x === bx && m.y === by) ||
       belts.some(b => b.x === bx && b.y === by) ||
@@ -212,6 +215,7 @@ function farmAction(seedId){
   const {x:wx,y:wy}=screenToWorld(mouse.x,mouse.y);
   const x = Math.floor(wx / FARM_TILE) * FARM_TILE + FARM_TILE/2;
   const y = Math.floor(wy / FARM_TILE) * FARM_TILE + FARM_TILE/2;
+  if(villageHouseBlocked(x,y,FARM_TILE/2)){showToast('村舍范围内不能耕作','#ffb080');return;}
   if (Math.hypot(x-player.x,y-player.y) > FARM_TILE*4){ showToast('耕地/播种距离太远', '#ffb080'); return; }
   const heldId = seedId || null;
   const heldItem = heldId ? ITEMS[heldId] : null;

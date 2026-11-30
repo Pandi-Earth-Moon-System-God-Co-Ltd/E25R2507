@@ -235,8 +235,8 @@ function drawCombatFx(){
 const SKILL_KEYS = ['Z', 'X', 'V', 'G'];
 
 function drawSkillHud(){
-  if(G.gameOver) return;
-  const size=31,gap=3,startX=W-size*2-gap-7,startY=H-size*2-gap-38;
+  if(G.gameOver||panel) return;
+  const size=25,gap=3,startX=W-size*2-gap-7,startY=H-size*2-gap-38;
   for(let i=0;i<4;i++){
     const x=startX+(i%2)*(size+gap),y=startY+Math.floor(i/2)*(size+gap);
     const id=G.skillSlots[i],skill=SKILLS.find(entry=>entry.id===id),cd=skill?(G.skills[id]||0):0;
@@ -252,8 +252,7 @@ function drawSkillHud(){
     if(!panel)uiButtons.push({x,y,w:size,h:size,fn:()=>skill?castSkill(id):(panel='skills')});
   }
   if(!panel)uiButtons.push({x:startX,y:startY-11,w:size*2+gap,h:9,fn:()=>{panel='skills';clearInput();}});
-  R(startX,startY-11,size*2+gap,9,'rgba(18,19,17,0.85)');
-  txt('技能 '+SKILL_KEYS.join('/')+' · 技能树 N · XP '+(G.skillXP||0),startX+size+gap/2,startY-9,{size:5,bold:true,color:'#e6d49d',align:'center'});
+  txt('N',startX+size+gap/2,startY-9,{size:5,bold:true,color:'#e6d49d',align:'center'});
 }
 function unlockSkill(id){
   const skill=SKILLS.find(entry=>entry.id===id);
