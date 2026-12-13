@@ -125,6 +125,53 @@ python scripts/test-godot-max16.py
 
 ---
 
+
+Analyzed LICENSE:L1-21
+Ran list root files in GitHub release folder
+Ran extract exact licenses and authors from upstream mod jars · Exited with code 1
+Created extract_licenses.py
+Ran extract exact licenses and authors from mod jars
+Analyzed README.md:L105-130
+Analyzed README_ja.md:L105-131
+Created ASSETS_NOTICE.md
+Created ASSETS_NOTICE_ja.md
+Edited README.md
+Edited README_ja.md
+Ran copy ASSETS_NOTICE.md to workspace root
+
+已根据每个上游模组包内 `META-INF/mods.toml` 的真实协议信息，在仓库中补齐了中/日双语完整开源协议与素材版权说明，并更新了中/日双语 README：
+
+- 中文版权与素材说明：[ASSETS_NOTICE.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/ASSETS_NOTICE.md)（工作区根目录亦同步了一份 [ASSETS_NOTICE.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/ASSETS_NOTICE.md)）
+- 日文版权与素材说明：[ASSETS_NOTICE_ja.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/ASSETS_NOTICE_ja.md)
+- 已同步更新：[README.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/README.md) · [README_ja.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/README_ja.md) · [LICENSE](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/LICENSE)
+
+---
+
+### 协议分层一览（直接核对自各模组 `META-INF/mods.toml`）
+
+校内非商业答辩演示游戏
+校内非商业答辩演示游戏
+校内非商业答辩演示游戏
+校内非商业答辩演示游戏
+
+1. **本项目原创部分（MIT License）**
+   - 全部 Godot 4.8 GDScript 源码、场景、Python 构建/校验/打包脚本、原创应用图标 (`icon.png`/`icon.ico`)、UI 图标及中/日文档与 PPT。
+   - 游戏引擎：**Godot Engine 4.8**（**MIT License**）。
+2. **开源社区模组素材（遵循原开源协议，不适用 MIT）**
+   - **GregTechCEu Modern (`1.20.1-1.4.4`)** — `LGPL-3.0`（KilaBash, screret, serenibyss 等）
+   - **GTLCore (`1.2.3.0-fix9`)** — `LGPL-3.0`（POWSDSSAG, EasterFG, Maple）
+   - **GTL Additions (`3.2.1`)** — `LGPL-3.0`（アドニス、疏影）
+   - **GTMThings (`1.3.5`)** — `LGPL-3.0`（liansishen）
+   - **ExtendedAE (`1.4.12`)** — `LGPL-3.0`（GlodBlock）
+   - **Applied Energistics 2 (`15.4.10`)** — `LGPL-3.0`（代码）/ `CC BY-NC-SA 3.0`（美术资产）（TeamAppliedEnergistics）
+   - **Re-Avaritia-forged (`1.3.8.3`)** — `MIT`（cnlimiter, Asek3, MikhailTapio）
+   - **GT: New Horizons (GTNH)** — `LGPL-3.0` / 社区开源（玩法与阶段设计参考）
+3. **⚠️ 重要：非开源 / 保留所有权利素材（仅限学习与校内非商演示）**
+   - **Minecraft 1.20.1 原版贴图与配方** — **Mojang Studios / Microsoft（All Rights Reserved，受 Minecraft EULA 约束）**，须注明「非官方 Minecraft 产品，未获 Mojang/Microsoft 批准或关联」。
+   - **Ad Astra (`1.15.20`)** — **Terrarium License**（Alex Nijjar，非 MIT）。
+   - **HK3GTL (`1.3.24`)** — **All Rights Reserved（保留所有权利）**（空之律者-西琳大人，崩坏衍生设定原版权归 miHoYo / HoYoverse）。
+
+
 ## 开源协议
 
 本项目源代码采用 [MIT License](LICENSE) 开源；游戏内贴图遵循对应开源素材许可协议（已严格剔除非许可素材包）。
