@@ -106,11 +106,45 @@ GTL-Infinity-Industry-GitHub/
 ---
 
 
+オープンソースライセンスおよび素材・著作権表示 (ASSETS NOTICE)
+
+言語 / Language：简体中文 (ASSETS_NOTICE.md) | 日本語
+
+本プロジェクト（GTL 無限工業 / GTL Infinity Industry）は、非商用の学習・教育およびプロジェクト演習発表会向けに制作された工場建設シミュレーションゲームです。当チームによるオリジナルコードとサードパーティ由来の素材・データの権利関係を明確にするため、以下にすべてのライセンスと出典を記載します。
+
+1. オリジナルコンテンツ（MIT License）
+
+以下の当チーム独自開発コンテンツには、リポジトリ直下の LICENSE（MIT License）が適用されます：
+
+Godot 4.8 GDScript ソースコード一式（godot_gtl/scripts/：GTSim 5 Hz シミュレーションエンジン、GTData、GTSfx、NodeCanvas、GTTheme、GTI18n、MainMenu、MainHUD、MachineGUI、JEIPanel、TechTreePanel、StatsPanel、MinimapPanel、OnboardingGuide 等）
+シーン・プロジェクト設定（godot_gtl/scenes/、project.godot、export_presets.cfg）
+Python ビルド・検証・書き出しスクリプト（scripts/*.py）
+オリジナルアイコンおよび UI 素材（godot_gtl/icon.png、godot_gtl/icon.ico、godot_gtl/assets/icons/ui/*.png、手続き生成バッジアイコン）
+企画書・週報・日報・発表スライド・原稿一式（docs/、docs_ja/）
+使用ゲームエンジン
+Godot Engine 4.8 — MIT License（Copyright © 2014-present Godot Engine contributors, Copyright © 2007-2014 Juan Linietsky, Ariel Manzur）
+2. オープンソースコミュニティ MOD 由来の素材・データ
+
+以下のテクスチャ・名称・レシピ体系は各オープンソース MOD に由来します。これらは本リポジトリの MIT License の対象外であり、それぞれのオリジナルライセンスに従います：
+
+プロジェクト名	バージョン	著作者 / チーム	元ライセンス	本作での利用範囲
+GregTechCEu Modern (GTCEu)	1.20.1-1.4.4	KilaBash, screret, serenibyss, Tech22, YoungOnion, Mikerooni, Ghostipedia 他	LGPL-3.0	電圧筐体・単機/マルチブロック前面オーバーレイ、GCYM テクスチャ、655 素材と基本レシピ体系
+GTLCore	1.2.3.0-fix9	POWSDSSAG, EasterFG, Maple	LGPL-3.0	12 惑星ワールドフラグメント画像、人工恒星・圧縮核融合・ナノ鍛造炉等の設備設定
+GTL Additions	3.2.1	アドニス、疏影	LGPL-3.0	終盤マルチブロック巨構（惑星電離収束塔、恒星鍛造炉、衛星工場等）設定
+GTMThings	1.3.5	liansishen	LGPL-3.0	LV/MV/HV デジタル採掘機設定
+Applied Energistics 2 (AE2)	15.4.10	TeamAppliedEnergistics	LGPL-3.0（コード）/ CC BY-NC-SA 3.0（アセット）	ME コントローラ・刻印機・充電器・物質凝縮器・分子組立機およびストレージ部品テクスチャ
+ExtendedAE	1.4.12	GlodBlock	LGPL-3.0	拡張刻印機・拡張分子組立機・組立マトリクス等のテクスチャおよび設定
+Re-Avaritia-forged	1.3.8.3	cnlimiter, Asek3, MikhailTapio	MIT	中性子収集機・中性子圧縮機・9×9 究極作業台およびアイテムテクスチャ
+GT: New Horizons (GTNH)	Community Pack	GTNH Team	LGPL-3.0 / コミュニティ	時代進行構成、コークス炉・クリーンルーム・UU マター・スターゲート等のゲームデザイン参考
+3. 著作権保護対象・非オープンソース素材に関する重要なお知らせ
+
+以下のサードパーティ素材は All Rights Reserved または独自ライセンス であり、オープンソース（MIT）ではありません。すべての権利は各権利者に帰属します：
+
+出典	権利者 / 著作者	ライセンス状態	該当素材	利用・公開時の注意事項
+Minecraft 1.20.1 バニラ資産	Mojang Studios / Microsoft	All Rights Reserved（Minecraft EULA 準拠）	mc_* バニラドット絵テクスチャ、バニラ作業台・製錬・ディメンションレシピ	Minecraft 公式製品ではなく、Mojang または Microsoft の承認・提携を受けたものではありません。非商用の個人学習・学内発表用途に限定してください
+Ad Astra	Alex Nijjar	Terrarium License	惑星環境テクスチャ、デッシュ/オストラム/カロライト鉱石・ロケット関連テクスチャ	Terrarium License に従い、商用利用や無断再配布を行わないでください
+HK3GTL (1.3.24)	空之律者-西琳大人（派生世界観の原著作権は miHoYo / HoYoverse に帰属）	All Rights Reserved（全権利留保）	hk3_* アイテム/流体/16 段階電圧筐体/律者奇観オーバーレイ、公式プロセスレシピ、101 研究課題テキスト	全権利留保のため、個人学習・学内非商用展示に限定してください。GitHub 等で一般公開・配布する場合は、必ず著作者の書面許諾を得るか、オリジナル素材へ差し替えてください
 4. 公開・配布に関する運用方針
 学内発表・個人学習（非商用クローズド環境）：本 ASSETS_NOTICE_ja.md を添付した上で、教育目的のデモンストレーションとして運用します。
 GitHub 等での一般公開時：MIT ライセンス対象となる当チームのオリジナルコード・スクリプト・ドキュメントのみを公開し、サードパーティ非自由素材（Minecraft バニラ / Ad Astra / HK3GTL 等）はユーザーがローカル環境で正当に所持するファイルから scripts/expand-*.py で生成する運用を推奨します。
-権利者様からのご連絡：万一、権利上の問題がございましたら Issue またはメンテナまでご連絡ください。確認次第、速やかに該当ファイルを削除いたします。
-
-## ライセンス
-
-本リポジトリのソースコードは [MIT License](LICENSE) の下で公開されています。ゲーム内テクスチャは各オープンソース素材のライセンスに準拠しています（非許可素材パックは厳格に除外済み）。
+権利者様からのご連絡：万一、権利上の問題がございましたら Issue またはメンテナまでご連絡ください。確認次第、速やかに該当ファイルを削除いたします

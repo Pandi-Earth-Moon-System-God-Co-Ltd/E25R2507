@@ -102,52 +102,64 @@ GTL-Infinity-Industry-GitHub/
 ---
 
 
-Analyzed LICENSE:L1-21
-Ran list root files in GitHub release folder
-Ran extract exact licenses and authors from upstream mod jars · Exited with code 1
-Created extract_licenses.py
-Ran extract exact licenses and authors from mod jars
-Analyzed README.md:L105-130
-Analyzed README_ja.md:L105-131
-Created ASSETS_NOTICE.md
-Created ASSETS_NOTICE_ja.md
-Edited README.md
-Edited README_ja.md
-Ran copy ASSETS_NOTICE.md to workspace root
+# 开源协议与第三方素材版权说明 (ASSETS NOTICE)
 
-已根据每个上游模组包内 `META-INF/mods.toml` 的真实协议信息，在仓库中补齐了中/日双语完整开源协议与素材版权说明，并更新了中/日双语 README：
+> 语言 / Language：**简体中文** | [日本語 (ASSETS_NOTICE_ja.md)](ASSETS_NOTICE_ja.md)
 
-- 中文版权与素材说明：[ASSETS_NOTICE.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/ASSETS_NOTICE.md)（工作区根目录亦同步了一份 [ASSETS_NOTICE.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/ASSETS_NOTICE.md)）
-- 日文版权与素材说明：[ASSETS_NOTICE_ja.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/ASSETS_NOTICE_ja.md)
-- 已同步更新：[README.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/README.md) · [README_ja.md](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/README_ja.md) · [LICENSE](file:///c:/Users/12635/Desktop/InfinityIndustry_v6.2_GTL_Source/GTL-Infinity-Industry-GitHub/LICENSE)
+本项目（**GTL 无限工业 / GTL Infinity Industry**）为非商业学习与课程展示用独立工业仿真作品。为清晰区分**原创代码**与**第三方引用素材/配方数据**的权利归属，现将全部许可协议与素材来源逐项列明如下。
 
 ---
 
-### 协议分层一览（直接核对自各模组 `META-INF/mods.toml`）（仅限学习与校内非商演示）
+## 一、本项目原创部分（MIT License）
 
-校内非商业答辩演示游戏（仅限学习与校内非商演示）
-校内非商业答辩演示游戏（仅限学习与校内非商演示）
-校内非商业答辩演示游戏（仅限学习与校内非商演示）
-校内非商业答辩演示游戏（仅限学习与校内非商演示）
+以下由本团队完全独立编写或制作的原创内容，适用仓库根目录 [LICENSE](LICENSE) 中的 **MIT License**：
 
-1. **本项目原创部分（MIT License）**
-   - 全部 Godot 4.8 GDScript 源码、场景、Python 构建/校验/打包脚本、原创应用图标 (`icon.png`/`icon.ico`)、UI 图标及中/日文档与 PPT。
-   - 游戏引擎：**Godot Engine 4.8**（**MIT License**）。
-2. **开源社区模组素材（遵循原开源协议，不适用 MIT）**（仅限学习与校内非商演示）
-   - **GregTechCEu Modern (`1.20.1-1.4.4`)** — `LGPL-3.0`（KilaBash, screret, serenibyss 等）（仅限学习与校内非商演示）
-   - **GTLCore (`1.2.3.0-fix9`)** — `LGPL-3.0`（POWSDSSAG, EasterFG, Maple）（仅限学习与校内非商演示）
-   - **GTL Additions (`3.2.1`)** — `LGPL-3.0`（アドニス、疏影）（仅限学习与校内非商演示）
-   - **GTMThings (`1.3.5`)** — `LGPL-3.0`（liansishen）（仅限学习与校内非商演示）
-   - **ExtendedAE (`1.4.12`)** — `LGPL-3.0`（GlodBlock）（仅限学习与校内非商演示）
-   - **Applied Energistics 2 (`15.4.10`)** — `LGPL-3.0`（代码）/ `CC BY-NC-SA 3.0`（美术资产）（TeamAppliedEnergistics）（仅限学习与校内非商演示）
-   - **Re-Avaritia-forged (`1.3.8.3`)** — `MIT`（cnlimiter, Asek3, MikhailTapio）（仅限学习与校内非商演示）
-   - **GT: New Horizons (GTNH)** — `LGPL-3.0` / 社区开源（玩法与阶段设计参考）（仅限学习与校内非商演示）
-3. **⚠️ 重要：非开源 / 保留所有权利素材（仅限学习与校内非商演示）**（仅限学习与校内非商演示）
-   - **Minecraft 1.20.1 原版贴图与配方** — **Mojang Studios / Microsoft（All Rights Reserved，受 Minecraft EULA 约束）**，须注明「非官方 Minecraft 产品，未获 Mojang/Microsoft 批准或关联」。（仅限学习与校内非商演示）
-   - **Ad Astra (`1.15.20`)** — **Terrarium License**（Alex Nijjar，非 MIT）。（仅限学习与校内非商演示）
-   - **HK3GTL (`1.3.24`)** — **All Rights Reserved（保留所有权利）**（空之律者-西琳大人，崩坏衍生设定原版权归 miHoYo / HoYoverse）。（仅限学习与校内非商演示）
+- **全部 Godot 4.8 GDScript 源代码**（`godot_gtl/scripts/`：`GTSim` 5 Hz 节点仿真引擎、`GTData`、`GTSfx` 程序化音频、`NodeCanvas` 物理导管渲染器、`GTTheme`、`GTI18n` 双语系统、`MainMenu`、`MainHUD`、`MachineGUI`、`JEIPanel`、`TechTreePanel`、`StatsPanel`、`MinimapPanel`、`OnboardingGuide` 等）
+- **场景与工程配置文件**（`godot_gtl/scenes/`、`project.godot`、`export_presets.cfg`）
+- **自动化构建、校验与打包脚本**（`scripts/*.py`）
+- **本项目原创图标与 UI 资产**（`godot_gtl/icon.png`、`godot_gtl/icon.ico`、`godot_gtl/assets/icons/ui/*.png` 及程序化生成的背景/徽章图标）
+- **全部企划书、周报、日报、演讲稿与 PPT 文档**（`docs/`、`docs_ja/`）
 
+### 游戏引擎许可
+- **Godot Engine 4.8** — **MIT License**（Copyright © 2014-present Godot Engine contributors, Copyright © 2007-2014 Juan Linietsky, Ariel Manzur）
 
-## 开源协议（仅限学习与校内非商演示）
+---
 
-本项目源代码采用 [MIT License](LICENSE) 开源；游戏内贴图遵循对应开源素材许可协议（已严格剔除非许可素材包）。
+## 二、开源社区模组素材与配方参考（遵循各自原开源协议）
+
+下列游戏内物品/设备贴图、名称及配方体系参考或提取自社区开源 Minecraft 模组；**这些资产不适用本项目的 MIT License，而是继续受其各自原始开源协议约束**：
+
+| 项目名称 | 版本 | 原作者 / 团队 | 原始许可协议 | 本项目使用范围 |
+|---|---|---|---|---|
+| **GregTechCEu Modern (GTCEu)** | `1.20.1-1.4.4` | KilaBash, screret, serenibyss, Tech22, YoungOnion, Mikerooni, Ghostipedia 等 | **LGPL-3.0** | 电压外壳、单机与多方块前置贴图、GCYM 贴图、655 阶材料与基础配方体系 |
+| **GTLCore** | `1.2.3.0-fix9` | POWSDSSAG, EasterFG, Maple | **LGPL-3.0** | GTL 多方块设定、12 颗星球世界碎片贴图、人造恒星/压缩聚变/纳米锻炉等扩展设备 |
+| **GTL Additions** | `3.2.1` | アドニス、疏影 | **LGPL-3.0** | 终局多方块巨构（行星电离汇流塔、奥术星图、恒星锻炉、枢纽卫星工厂等）设定 |
+| **GTMThings** | `1.3.5` | liansishen | **LGPL-3.0** | LV/MV/HV 数字型采矿机设定 |
+| **Applied Energistics 2 (AE2)** | `15.4.10` | TeamAppliedEnergistics | **LGPL-3.0**（代码）/ **CC BY-NC-SA 3.0**（美术资源） | ME 控制器、压印器、充能器、物质聚合器、分子装配室及处理器/存储组件贴图 |
+| **ExtendedAE** | `1.4.12` | GlodBlock | **LGPL-3.0** | 扩展压印器、扩展分子装配室、装配矩阵、水晶装配器、回路切片机贴图与设定 |
+| **Re-Avaritia-forged** | `1.3.8.3` | cnlimiter, Asek3, MikhailTapio | **MIT** | 中子态素收集器、中子压缩机、9×9 终极工作台及无尽贪婪物品贴图 |
+| **GT: New Horizons (GTNH)** | Community Pack | GTNH Team | **LGPL-3.0** / 社区开源 | 经典工业阶段节奏、焦炉/超净室/UU 物质/星门等玩法设计参考 |
+
+> **说明**：遵循 LGPL-3.0 与 CC BY-NC-SA 3.0 协议要求，本项目仅作**非商业学习、交流与教育展示**，并完整保留上述原作者署名与协议说明。
+
+---
+
+## 三、受版权保护 / 非开源第三方素材特别声明（重要）
+
+以下第三方素材**不属于开源协议（Non-OSS / All Rights Reserved / 专有许可）**，其版权完全归属于各自权利人。**本项目不对其主张任何权利，亦不通过 MIT License 对其再授权**：
+
+| 来源项目 | 权利人 / 作者 | 原始许可状态 | 涉及内容 | 合规使用提醒 |
+|---|---|---|---|---|
+| **Minecraft 1.20.1 原版资产** | Mojang Studios / Microsoft | **All Rights Reserved**（受 [Minecraft EULA](https://www.minecraft.net/en-us/eula) 与 Usage Guidelines 约束） | `mc_*` 原版像素贴图（16×16 放大至 64×64）、原版工作台/熔炉/维度配方 | **非官方 Minecraft 产品；未经 Mojang 或 Microsoft 批准或关联**。仅限个人学习与本地演示，请勿用于商业分发或将原版资产单独打包出售 |
+| **Ad Astra** | Alex Nijjar | **Terrarium License** | 太阳系行星贴图、戴斯/紫金/耐热金属/寒冰碎片、燃油精炼机/凛冰冻结装置等贴图 | 遵循 Terrarium License 约束，不得用于商业用途或冒用原作者名义分发 |
+| **HK3GTL (`1.3.24`)** | 空之律者-西琳大人（及相关崩坏世界观衍生设定版权归 miHoYo / HoYoverse） | **All Rights Reserved（保留所有权利）** | `hk3_*` 物品/流体/16 阶电压机壳/律者奇观前置贴图、官方工业与奇观配方、101 项科研课题文本 | **保留所有权利**，仅限本地学习研究与校内非商业展示；**如需公开发布至 GitHub 或对外分发包含该素材的可执行包，务必提前取得原作者书面授权，或替换为自绘/开源替代贴图与文本** |
+
+---
+
+## 四、公开发布前的合规建议（致团队与二次开发者）
+
+1. **个人学习 / 校内课程答辩（非商业闭环演示）**：可保留当前完整资产，并在演示文稿与文档中保留本 `ASSETS_NOTICE.md` 致谢与版权声明。
+2. **公开发布至 GitHub 公共仓库或开源社区分发**：
+   - 推荐只公开上传本项目 **MIT 原创代码与脚本**（`godot_gtl/scripts/`、`godot_gtl/scenes/`、`scripts/`、原创 UI/程序图标与文档）；
+   - 对于 **Minecraft 原版**、**Ad Astra** 与 **HK3GTL (All Rights Reserved)** 的贴图与数据，建议改为**由用户在本地自行提供正版客户端/模组包后运行 `scripts/expand-*.py` 本地提取生成**，或在获得相应权利人授权后再随仓库分发。
+3. **侵权下架响应**：如任何原作者或版权方认为本项目中存在未经许可的内容，请通过 Issue 或联系仓库维护者，我们将在核实后第一时间移除相关文件。
