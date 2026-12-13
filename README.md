@@ -56,28 +56,6 @@ GTL-Infinity-Industry-GitHub/
 
 ---
 
-## 快速开始（仅限学习与校内非商演示）
-
-### 环境要求（仅限学习与校内非商演示）
-
-- **Godot Engine 4.8**（推荐 `Godot 4.8-rc1` 或更高 4.x 版本，`GL Compatibility` 渲染后端）
-- **Python 3.10+** + `Pillow`（仅运行数据构建与校验脚本时需要）
-
-1. 使用 Godot 4.8 打开 `godot_gtl/project.godot`。
-2. 按 `F5` 启动，进入主界面：
-   - 点击 **新建工厂** 从完全空白的工程画布开始规划；
-   - 或点击 **示范蓝图** 一键体验 ULV–LV、MV–HV、LuV–UV 或 MAX+16 示范产线。
-
-### 运行自动化校验与测试
-
-在仓库根目录执行：
-
-```bash
-python scripts/validate-godot.py
-python scripts/test-godot-max16.py
-```
-
----
 
 ## 快捷键一览（仅限学习与校内非商演示）
 
