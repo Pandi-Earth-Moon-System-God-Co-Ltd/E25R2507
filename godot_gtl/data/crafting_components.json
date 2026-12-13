@@ -1,0 +1,3436 @@
+{
+  "CIRCUIT": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "tag",
+        "ref": "CustomTags.ULV_CIRCUITS"
+      },
+      "LV": {
+        "kind": "tag",
+        "ref": "CustomTags.LV_CIRCUITS"
+      },
+      "MV": {
+        "kind": "tag",
+        "ref": "CustomTags.MV_CIRCUITS"
+      },
+      "HV": {
+        "kind": "tag",
+        "ref": "CustomTags.HV_CIRCUITS"
+      },
+      "EV": {
+        "kind": "tag",
+        "ref": "CustomTags.EV_CIRCUITS"
+      },
+      "IV": {
+        "kind": "tag",
+        "ref": "CustomTags.IV_CIRCUITS"
+      },
+      "LuV": {
+        "kind": "tag",
+        "ref": "CustomTags.LuV_CIRCUITS"
+      },
+      "ZPM": {
+        "kind": "tag",
+        "ref": "CustomTags.ZPM_CIRCUITS"
+      },
+      "UV": {
+        "kind": "tag",
+        "ref": "CustomTags.UV_CIRCUITS"
+      },
+      "UHV": {
+        "kind": "tag",
+        "ref": "CustomTags.UHV_CIRCUITS"
+      },
+      "UEV": {
+        "kind": "tag",
+        "ref": "CustomTags.UEV_CIRCUITS"
+      },
+      "UIV": {
+        "kind": "tag",
+        "ref": "CustomTags.UIV_CIRCUITS"
+      },
+      "UXV": {
+        "kind": "tag",
+        "ref": "CustomTags.UXV_CIRCUITS"
+      },
+      "OpV": {
+        "kind": "tag",
+        "ref": "CustomTags.OpV_CIRCUITS"
+      },
+      "MAX": {
+        "kind": "tag",
+        "ref": "CustomTags.MAX_CIRCUITS"
+      }
+    }
+  },
+  "BETTER_CIRCUIT": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "tag",
+        "ref": "CustomTags.LV_CIRCUITS"
+      },
+      "LV": {
+        "kind": "tag",
+        "ref": "CustomTags.MV_CIRCUITS"
+      },
+      "MV": {
+        "kind": "tag",
+        "ref": "CustomTags.HV_CIRCUITS"
+      },
+      "HV": {
+        "kind": "tag",
+        "ref": "CustomTags.EV_CIRCUITS"
+      },
+      "EV": {
+        "kind": "tag",
+        "ref": "CustomTags.IV_CIRCUITS"
+      },
+      "IV": {
+        "kind": "tag",
+        "ref": "CustomTags.LuV_CIRCUITS"
+      },
+      "LuV": {
+        "kind": "tag",
+        "ref": "CustomTags.ZPM_CIRCUITS"
+      },
+      "ZPM": {
+        "kind": "tag",
+        "ref": "CustomTags.UV_CIRCUITS"
+      },
+      "UV": {
+        "kind": "tag",
+        "ref": "CustomTags.UHV_CIRCUITS"
+      },
+      "UEV": {
+        "kind": "tag",
+        "ref": "CustomTags.UEV_CIRCUITS"
+      },
+      "UIV": {
+        "kind": "tag",
+        "ref": "CustomTags.UIV_CIRCUITS"
+      },
+      "UXV": {
+        "kind": "tag",
+        "ref": "CustomTags.UXV_CIRCUITS"
+      },
+      "OpV": {
+        "kind": "tag",
+        "ref": "CustomTags.OpV_CIRCUITS"
+      },
+      "MAX": {
+        "kind": "tag",
+        "ref": "CustomTags.MAX_CIRCUITS"
+      }
+    }
+  },
+  "PUMP": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_UV"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PUMP_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.ELECTRIC_PUMP_MAX"
+      }
+    }
+  },
+  "WIRE_ELECTRIC": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Gold"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Gold"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Silver"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Electrum"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Platinum"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Osmium"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Osmium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Osmium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Osmium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Osmium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "WIRE_QUAD": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Lead"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Tungsten"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "WIRE_OCT": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Lead"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Tungsten"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "WIRE_HEX": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Lead"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Tungsten"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "CABLE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "RedAlloy"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Platinum"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "CABLE_DOUBLE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "RedAlloy"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Platinum"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "CABLE_QUAD": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "RedAlloy"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Platinum"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "CABLE_OCT": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "RedAlloy"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Platinum"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "CABLE_HEX": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "RedAlloy"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Platinum"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "CABLE_TIER_UP": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Tin"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Gold"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Aluminium"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Platinum"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "NiobiumTitanium"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "VanadiumGallium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "YttriumBariumCuprate"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Europium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Mithril"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Taranium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "Crystalmatrix"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtSingle",
+        "material": "CosmicNeutronium"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "SpaceTime"
+      }
+    }
+  },
+  "CABLE_TIER_UP_DOUBLE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Tin"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Gold"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Aluminium"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Platinum"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "NiobiumTitanium"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "VanadiumGallium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "YttriumBariumCuprate"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Europium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Mithril"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Taranium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "Crystalmatrix"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtDouble",
+        "material": "CosmicNeutronium"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "SpaceTime"
+      }
+    }
+  },
+  "CABLE_TIER_UP_QUAD": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Tin"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Gold"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Aluminium"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Platinum"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "NiobiumTitanium"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "VanadiumGallium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "YttriumBariumCuprate"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Europium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Mithril"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Taranium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "Crystalmatrix"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtQuadruple",
+        "material": "CosmicNeutronium"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "SpaceTime"
+      }
+    }
+  },
+  "CABLE_TIER_UP_OCT": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Tin"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Gold"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Aluminium"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Platinum"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "NiobiumTitanium"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "VanadiumGallium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "YttriumBariumCuprate"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Europium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Mithril"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Taranium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "Crystalmatrix"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtOctal",
+        "material": "CosmicNeutronium"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "SpaceTime"
+      }
+    }
+  },
+  "CABLE_TIER_UP_HEX": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Tin"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Gold"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Aluminium"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Platinum"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "NiobiumTitanium"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "VanadiumGallium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "YttriumBariumCuprate"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Europium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Europium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Mithril"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Taranium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "Crystalmatrix"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "cableGtHex",
+        "material": "CosmicNeutronium"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "SpaceTime"
+      }
+    }
+  },
+  "HULL": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[0]"
+      },
+      "LV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[1]"
+      },
+      "MV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[2]"
+      },
+      "HV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[3]"
+      },
+      "EV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[4]"
+      },
+      "IV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[5]"
+      },
+      "LuV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[6]"
+      },
+      "ZPM": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[7]"
+      },
+      "UV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[8]"
+      },
+      "UHV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.HULL[9]"
+      }
+    }
+  },
+  "CASING": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_ULV"
+      },
+      "LV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_UV"
+      },
+      "UHV": {
+        "kind": "item",
+        "ref": "GTBlocks.MACHINE_CASING_UHV"
+      }
+    }
+  },
+  "PIPE_NORMAL": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Bronze"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Bronze"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Steel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "StainlessSteel"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Titanium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Iridium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Naquadah"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Naquadah"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Neutronium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Enderium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Enderium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "HeavyQuarkDegenerateMatter"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "HeavyQuarkDegenerateMatter"
+      }
+    }
+  },
+  "PIPE_LARGE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Bronze"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Bronze"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Steel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "StainlessSteel"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Titanium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Ultimet"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Naquadah"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Neutronium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Neutronium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Enderium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Enderium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "HeavyQuarkDegenerateMatter"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "HeavyQuarkDegenerateMatter"
+      }
+    }
+  },
+  "PIPE_NONUPLE": {
+    "source": "gtceu",
+    "tiers": {
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Titanium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Iridium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Naquadah"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Neutronium"
+      },
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Bronze"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Bronze"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Steel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "StainlessSteel"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Neutronium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Neutronium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Enderium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "Enderium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "HeavyQuarkDegenerateMatter"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "pipeNonupleFluid",
+        "material": "HeavyQuarkDegenerateMatter"
+      }
+    }
+  },
+  "GLASS": {
+    "source": "gtceu",
+    "tiers": {
+      "FALLBACK": {
+        "kind": "tag",
+        "ref": "Tags$Items.GLASS"
+      },
+      "ULV": {
+        "kind": "tag",
+        "ref": "Tags$Items.GLASS"
+      },
+      "LV": {
+        "kind": "tag",
+        "ref": "Tags$Items.GLASS"
+      },
+      "MV": {
+        "kind": "tag",
+        "ref": "Tags$Items.GLASS"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTBlocks.CASING_TEMPERED_GLASS"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTBlocks.CASING_TEMPERED_GLASS"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTBlocks.CASING_LAMINATED_GLASS"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTBlocks.CASING_LAMINATED_GLASS"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTBlocks.FUSION_GLASS"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTBlocks.FUSION_GLASS"
+      },
+      "UHV": {
+        "kind": "item",
+        "ref": "GTBlocks.FUSION_GLASS"
+      },
+      "UEV": {
+        "kind": "item",
+        "ref": "GTBlocks.FUSION_GLASS"
+      },
+      "UIV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:force_field_glass'])"
+      },
+      "UXV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:force_field_glass'])"
+      },
+      "OpV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:force_field_glass'])"
+      },
+      "MAX": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:force_field_glass'])"
+      }
+    }
+  },
+  "PLATE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "WroughtIron"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Steel"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Aluminium"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "StainlessSteel"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Titanium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "RhodiumPlatedPalladium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "NaquadahAlloy"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Darmstadtium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Neutronium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Neutronium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Quantanium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Adamantium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Vibranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Draconium"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Chaos"
+      }
+    }
+  },
+  "HULL_PLATE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Wood"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "WroughtIron"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "WroughtIron"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polyethylene"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polyethylene"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polytetrafluoroethylene"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polytetrafluoroethylene"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polybenzimidazole"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polybenzimidazole"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polybenzimidazole"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polyetheretherketone"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Polyetheretherketone"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Zylon"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Zylon"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "FullerenePolymerMatrixPulp"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "plate",
+        "material": "Radox"
+      }
+    }
+  },
+  "MOTOR": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_UV"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_MOTOR_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.ELECTRIC_MOTOR_MAX"
+      }
+    }
+  },
+  "ROTOR": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Tin"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Bronze"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Steel"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "StainlessSteel"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "RhodiumPlatedPalladium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "NaquadahAlloy"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Darmstadtium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Darmstadtium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Neutronium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Quantanium"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Adamantium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Vibranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "Draconium"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "rotor",
+        "material": "TranscendentMetal"
+      }
+    }
+  },
+  "SENSOR": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_UV"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.SENSOR_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.SENSOR_MAX"
+      }
+    }
+  },
+  "GRINDER": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "gem",
+        "material": "Diamond"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "gem",
+        "material": "Diamond"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "gem",
+        "material": "Diamond"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.COMPONENT_GRINDER_DIAMOND"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.COMPONENT_GRINDER_DIAMOND"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.COMPONENT_GRINDER_TUNGSTEN"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.COMPONENT_GRINDER_TUNGSTEN"
+      }
+    }
+  },
+  "SAWBLADE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "Bronze"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "CobaltBrass"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "VanadiumSteel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "BlueSteel"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "Ultimet"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "TungstenCarbide"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "HSSE"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "NaquadahAlloy"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "Duranium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "toolHeadBuzzSaw",
+        "material": "Duranium"
+      }
+    }
+  },
+  "DIAMOND": {
+    "source": "gtceu",
+    "tiers": {
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "gem",
+        "material": "Diamond"
+      }
+    }
+  },
+  "PISTON": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_LUV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_UV"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.ELECTRIC_PISTON_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.ELECTRIC_PISTON_MAX"
+      }
+    }
+  },
+  "EMITTER": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_UV"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.EMITTER_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.EMITTER_MAX"
+      }
+    }
+  },
+  "CONVEYOR": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.CONVEYOR_MODULE_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.CONVEYOR_MODULE_MAX"
+      }
+    }
+  },
+  "ROBOT_ARM": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_UV"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.ROBOT_ARM_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.ROBOT_ARM_MAX"
+      }
+    }
+  },
+  "COIL_HEATING": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Copper"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Cupronickel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Kanthal"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Nichrome"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "HSSG"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Naquadah"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "NaquadahAlloy"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Trinium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "AbyssalAlloy"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "TitanSteel"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Adamantine"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "NaquadriaticTaranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Starmetal"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Hypogen"
+      }
+    }
+  },
+  "COIL_HEATING_DOUBLE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Copper"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Cupronickel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Kanthal"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Nichrome"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "HSSG"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Naquadah"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "NaquadahAlloy"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Trinium"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "AbyssalAlloy"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "TitanSteel"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Adamantine"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "NaquadriaticTaranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Starmetal"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Hypogen"
+      }
+    }
+  },
+  "COIL_ELECTRIC": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtSingle",
+        "material": "Tin"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtDouble",
+        "material": "Silver"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Steel"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "Graphene"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtQuadruple",
+        "material": "NiobiumNitride"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Mithril"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Mithril"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Mithril"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "wireGtOctal",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "wireGtHex",
+        "material": "Crystalmatrix"
+      }
+    }
+  },
+  "STICK_MAGNETIC": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "IronMagnetic"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "IronMagnetic"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "SteelMagnetic"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "SteelMagnetic"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "NeodymiumMagnetic"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "NeodymiumMagnetic"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "rodLong",
+        "material": "NeodymiumMagnetic"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "rodLong",
+        "material": "NeodymiumMagnetic"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "block",
+        "material": "NeodymiumMagnetic"
+      }
+    }
+  },
+  "STICK_DISTILLATION": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Blaze"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Copper"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Cupronickel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Kanthal"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Nichrome"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "HSSG"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Naquadah"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "NaquadahAlloy"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Blaze"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "FIELD_GENERATOR": {
+    "source": "gtceu",
+    "tiers": {
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.FIELD_GENERATOR_UV"
+      },
+      "MAX": {
+        "kind": "item",
+        "ref": "GTLItems.FIELD_GENERATOR_MAX"
+      }
+    }
+  },
+  "STICK_ELECTROMAGNETIC": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Iron"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Iron"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Steel"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Steel"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Neodymium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "VanadiumGallium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "VanadiumGallium"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "VanadiumGallium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "NiobiumTitanium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "NiobiumTitanium"
+      },
+      "UHV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:netherite_rod'])"
+      },
+      "UEV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:netherite_rod'])"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Mithril"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Mithril"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Echoite"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Echoite"
+      }
+    }
+  },
+  "STICK_RADIOACTIVE": {
+    "source": "gtceu",
+    "tiers": {
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Uranium235"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Plutonium241"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "NaquadahEnriched"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Americium"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "rod",
+        "material": "Tritanium"
+      }
+    }
+  },
+  "PIPE_REACTOR": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "item_stack",
+        "ref": "Blocks.f_50058_",
+        "count": 1
+      },
+      "LV": {
+        "kind": "item_stack",
+        "ref": "Blocks.f_50058_",
+        "count": 1
+      },
+      "MV": {
+        "kind": "item_stack",
+        "ref": "Blocks.f_50058_",
+        "count": 1
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Polyethylene"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Polyethylene"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "pipeHugeFluid",
+        "material": "Polyethylene"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Polytetrafluoroethylene"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Polytetrafluoroethylene"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "pipeHugeFluid",
+        "material": "Polytetrafluoroethylene"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Polyethylene"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "Polybenzimidazole"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "Polybenzimidazole"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "pipeHugeFluid",
+        "material": "Polybenzimidazole"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "pipeNormalFluid",
+        "material": "FullerenePolymerMatrixPulp"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "pipeLargeFluid",
+        "material": "FullerenePolymerMatrixPulp"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "pipeHugeFluid",
+        "material": "FullerenePolymerMatrixPulp"
+      }
+    }
+  },
+  "POWER_COMPONENT": {
+    "source": "gtceu",
+    "tiers": {
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.ULTRA_LOW_POWER_INTEGRATED_CIRCUIT"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.LOW_POWER_INTEGRATED_CIRCUIT"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.POWER_INTEGRATED_CIRCUIT"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.HIGH_POWER_INTEGRATED_CIRCUIT"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.HIGH_POWER_INTEGRATED_CIRCUIT"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT"
+      },
+      "UHV": {
+        "kind": "item",
+        "ref": "GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.ULTRA_HIGH_POWER_INTEGRATED_CIRCUIT"
+      },
+      "UEV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:nm_chip'])"
+      },
+      "UIV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:pm_chip'])"
+      },
+      "UXV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:pm_chip'])"
+      },
+      "OpV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:fm_chip'])"
+      },
+      "MAX": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:fm_chip'])"
+      }
+    }
+  },
+  "VOLTAGE_COIL": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_ULV"
+      },
+      "LV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_LV"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_MV"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_HV"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_EV"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_IV"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_LuV"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_ZPM"
+      },
+      "UV": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_UV"
+      },
+      "FALLBACK": {
+        "kind": "item",
+        "ref": "GTItems.VOLTAGE_COIL_UV"
+      },
+      "UHV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:uhv_voltage_coil'])"
+      },
+      "UEV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:uev_voltage_coil'])"
+      },
+      "UIV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:uiv_voltage_coil'])"
+      },
+      "UXV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:uxv_voltage_coil'])"
+      },
+      "OpV": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:opv_voltage_coil'])"
+      },
+      "MAX": {
+        "kind": "expr",
+        "ref": "Registries.getItem(['kubejs:max_voltage_coil'])"
+      }
+    }
+  },
+  "SPRING": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Lead"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Tin"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Copper"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Gold"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Aluminium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Tungsten"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "NiobiumTitanium"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "VanadiumGallium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "YttriumBariumCuprate"
+      },
+      "UHV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Europium"
+      },
+      "UEV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Mithril"
+      },
+      "UIV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Neutronium"
+      },
+      "UXV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Taranium"
+      },
+      "OpV": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "Crystalmatrix"
+      },
+      "MAX": {
+        "kind": "unification",
+        "tagPrefix": "spring",
+        "material": "CosmicNeutronium"
+      }
+    }
+  },
+  "CRATE": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "item_stack",
+        "ref": "Blocks.f_50087_",
+        "count": 1
+      },
+      "LV": {
+        "kind": "item",
+        "ref": "GTMachines.WOODEN_CRATE"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTMachines.BRONZE_CRATE"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTMachines.STEEL_CRATE"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTMachines.ALUMINIUM_CRATE"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTMachines.STAINLESS_STEEL_CRATE"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTMachines.TITANIUM_CRATE"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTMachines.TUNGSTENSTEEL_CRATE"
+      },
+      "UV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.SUPER_CHEST[1]"
+      },
+      "FALLBACK": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.SUPER_CHEST[1]"
+      }
+    }
+  },
+  "DRUM": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "item_stack",
+        "ref": "Blocks.f_50058_",
+        "count": 1
+      },
+      "LV": {
+        "kind": "item",
+        "ref": "GTMachines.WOODEN_DRUM"
+      },
+      "MV": {
+        "kind": "item",
+        "ref": "GTMachines.BRONZE_DRUM"
+      },
+      "HV": {
+        "kind": "item",
+        "ref": "GTMachines.STEEL_DRUM"
+      },
+      "EV": {
+        "kind": "item",
+        "ref": "GTMachines.ALUMINIUM_DRUM"
+      },
+      "IV": {
+        "kind": "item",
+        "ref": "GTMachines.STAINLESS_STEEL_DRUM"
+      },
+      "LuV": {
+        "kind": "item",
+        "ref": "GTMachines.TITANIUM_DRUM"
+      },
+      "ZPM": {
+        "kind": "item",
+        "ref": "GTMachines.TUNGSTENSTEEL_DRUM"
+      },
+      "UV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.SUPER_TANK[1]"
+      },
+      "FALLBACK": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.SUPER_TANK[1]"
+      }
+    }
+  },
+  "FRAME": {
+    "source": "gtceu",
+    "tiers": {
+      "ULV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "Wood"
+      },
+      "LV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "Steel"
+      },
+      "MV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "Aluminium"
+      },
+      "HV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "StainlessSteel"
+      },
+      "EV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "Titanium"
+      },
+      "IV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "TungstenSteel"
+      },
+      "LuV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "Ruridit"
+      },
+      "ZPM": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "Iridium"
+      },
+      "UV": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "NaquadahAlloy"
+      },
+      "FALLBACK": {
+        "kind": "unification",
+        "tagPrefix": "frameGt",
+        "material": "NaquadahAlloy"
+      }
+    }
+  },
+  "BUFFER": {
+    "source": "gtlcore",
+    "tiers": {
+      "LV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[1]"
+      },
+      "MV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[2]"
+      },
+      "HV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[3]"
+      },
+      "EV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[4]"
+      },
+      "IV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[5]"
+      },
+      "LuV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[6]"
+      },
+      "ZPM": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[7]"
+      },
+      "UV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[8]"
+      },
+      "UHV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[9]"
+      },
+      "UEV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[10]"
+      },
+      "UIV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[11]"
+      },
+      "UXV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[12]"
+      },
+      "OpV": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[13]"
+      },
+      "MAX": {
+        "kind": "machine_tier",
+        "ref": "GTMachines.BUFFER[14]"
+      }
+    }
+  }
+}
