@@ -1,0 +1,31 @@
+# Godot 4 ignores
+.godot/
+*.translation
+export.cfg
+export_credentials.cfg
+override.cfg
+
+# Build / Export outputs
+dist/
+build/
+*.exe
+*.pck
+*.zip
+*.dmg
+*.AppImage
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.log
