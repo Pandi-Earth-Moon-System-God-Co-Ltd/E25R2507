@@ -1,4 +1,4 @@
-# GTL 无限工业 (GTL Infinity Industry)
+# GTL 无限工业 (GTL Infinity Industry)（仅限学习与校内非商演示）
 
 > 语言 / Language：**简体中文** | [日本語 (README_ja.md)](README_ja.md)
 
@@ -6,7 +6,7 @@
 
 ---
 
-## 核心特性
+## 核心特性（仅限学习与校内非商演示）
 
 - **全 31 阶工业内容体系**
   - **7,969** 种可玩物品与流体（我的世界 1.20.1 全原版 + 12 颗星球矿产与 32 种星球气体 + AE2/ExtendedAE + 无尽贪婪 + GTCEu 655/655 全材料 + HK3GTL-1.3.24 全量贴图）
@@ -26,7 +26,7 @@
 
 ---
 
-## 仓库目录结构
+## 仓库目录结构（仅限学习与校内非商演示）
 
 ```text
 GTL-Infinity-Industry-GitHub/
@@ -56,14 +56,12 @@ GTL-Infinity-Industry-GitHub/
 
 ---
 
-## 快速开始
+## 快速开始（仅限学习与校内非商演示）
 
-### 环境要求
+### 环境要求（仅限学习与校内非商演示）
 
 - **Godot Engine 4.8**（推荐 `Godot 4.8-rc1` 或更高 4.x 版本，`GL Compatibility` 渲染后端）
 - **Python 3.10+** + `Pillow`（仅运行数据构建与校验脚本时需要）
-
-### 运行游戏
 
 1. 使用 Godot 4.8 打开 `godot_gtl/project.godot`。
 2. 按 `F5` 启动，进入主界面：
@@ -81,7 +79,7 @@ python scripts/test-godot-max16.py
 
 ---
 
-## 快捷键一览
+## 快捷键一览（仅限学习与校内非商演示）
 
 | 快捷键 | 功能 |
 |---|---|
@@ -97,7 +95,7 @@ python scripts/test-godot-max16.py
 
 ---
 
-## 团队分工（5 人开发小组）
+## 团队分工（5 人开发小组）（仅限学习与校内非商演示）
 
 | 成员 | 岗位角色 | 核心职责与负责模块 |
 |---|---|---|
@@ -109,7 +107,7 @@ python scripts/test-godot-max16.py
 
 ---
 
-## 项目文档索引
+## 项目文档索引（仅限学习与校内非商演示）
 
 - [游戏策划企划书（含 5 人分工矩阵）](docs/proposal/GTL无限工业-游戏策划企划书.md)
 - [版本更新日志 (CHANGELOG)](CHANGELOG.md) · [详细中文版更新日志](docs/changelog/版本更新日志.md)
@@ -147,31 +145,31 @@ Ran copy ASSETS_NOTICE.md to workspace root
 
 ---
 
-### 协议分层一览（直接核对自各模组 `META-INF/mods.toml`）
+### 协议分层一览（直接核对自各模组 `META-INF/mods.toml`）（仅限学习与校内非商演示）
 
-校内非商业答辩演示游戏
-校内非商业答辩演示游戏
-校内非商业答辩演示游戏
-校内非商业答辩演示游戏
+校内非商业答辩演示游戏（仅限学习与校内非商演示）
+校内非商业答辩演示游戏（仅限学习与校内非商演示）
+校内非商业答辩演示游戏（仅限学习与校内非商演示）
+校内非商业答辩演示游戏（仅限学习与校内非商演示）
 
 1. **本项目原创部分（MIT License）**
    - 全部 Godot 4.8 GDScript 源码、场景、Python 构建/校验/打包脚本、原创应用图标 (`icon.png`/`icon.ico`)、UI 图标及中/日文档与 PPT。
    - 游戏引擎：**Godot Engine 4.8**（**MIT License**）。
-2. **开源社区模组素材（遵循原开源协议，不适用 MIT）**
-   - **GregTechCEu Modern (`1.20.1-1.4.4`)** — `LGPL-3.0`（KilaBash, screret, serenibyss 等）
-   - **GTLCore (`1.2.3.0-fix9`)** — `LGPL-3.0`（POWSDSSAG, EasterFG, Maple）
-   - **GTL Additions (`3.2.1`)** — `LGPL-3.0`（アドニス、疏影）
-   - **GTMThings (`1.3.5`)** — `LGPL-3.0`（liansishen）
-   - **ExtendedAE (`1.4.12`)** — `LGPL-3.0`（GlodBlock）
-   - **Applied Energistics 2 (`15.4.10`)** — `LGPL-3.0`（代码）/ `CC BY-NC-SA 3.0`（美术资产）（TeamAppliedEnergistics）
-   - **Re-Avaritia-forged (`1.3.8.3`)** — `MIT`（cnlimiter, Asek3, MikhailTapio）
-   - **GT: New Horizons (GTNH)** — `LGPL-3.0` / 社区开源（玩法与阶段设计参考）
-3. **⚠️ 重要：非开源 / 保留所有权利素材（仅限学习与校内非商演示）**
-   - **Minecraft 1.20.1 原版贴图与配方** — **Mojang Studios / Microsoft（All Rights Reserved，受 Minecraft EULA 约束）**，须注明「非官方 Minecraft 产品，未获 Mojang/Microsoft 批准或关联」。
-   - **Ad Astra (`1.15.20`)** — **Terrarium License**（Alex Nijjar，非 MIT）。
-   - **HK3GTL (`1.3.24`)** — **All Rights Reserved（保留所有权利）**（空之律者-西琳大人，崩坏衍生设定原版权归 miHoYo / HoYoverse）。
+2. **开源社区模组素材（遵循原开源协议，不适用 MIT）**（仅限学习与校内非商演示）
+   - **GregTechCEu Modern (`1.20.1-1.4.4`)** — `LGPL-3.0`（KilaBash, screret, serenibyss 等）（仅限学习与校内非商演示）
+   - **GTLCore (`1.2.3.0-fix9`)** — `LGPL-3.0`（POWSDSSAG, EasterFG, Maple）（仅限学习与校内非商演示）
+   - **GTL Additions (`3.2.1`)** — `LGPL-3.0`（アドニス、疏影）（仅限学习与校内非商演示）
+   - **GTMThings (`1.3.5`)** — `LGPL-3.0`（liansishen）（仅限学习与校内非商演示）
+   - **ExtendedAE (`1.4.12`)** — `LGPL-3.0`（GlodBlock）（仅限学习与校内非商演示）
+   - **Applied Energistics 2 (`15.4.10`)** — `LGPL-3.0`（代码）/ `CC BY-NC-SA 3.0`（美术资产）（TeamAppliedEnergistics）（仅限学习与校内非商演示）
+   - **Re-Avaritia-forged (`1.3.8.3`)** — `MIT`（cnlimiter, Asek3, MikhailTapio）（仅限学习与校内非商演示）
+   - **GT: New Horizons (GTNH)** — `LGPL-3.0` / 社区开源（玩法与阶段设计参考）（仅限学习与校内非商演示）
+3. **⚠️ 重要：非开源 / 保留所有权利素材（仅限学习与校内非商演示）**（仅限学习与校内非商演示）
+   - **Minecraft 1.20.1 原版贴图与配方** — **Mojang Studios / Microsoft（All Rights Reserved，受 Minecraft EULA 约束）**，须注明「非官方 Minecraft 产品，未获 Mojang/Microsoft 批准或关联」。（仅限学习与校内非商演示）
+   - **Ad Astra (`1.15.20`)** — **Terrarium License**（Alex Nijjar，非 MIT）。（仅限学习与校内非商演示）
+   - **HK3GTL (`1.3.24`)** — **All Rights Reserved（保留所有权利）**（空之律者-西琳大人，崩坏衍生设定原版权归 miHoYo / HoYoverse）。（仅限学习与校内非商演示）
 
 
-## 开源协议
+## 开源协议（仅限学习与校内非商演示）
 
 本项目源代码采用 [MIT License](LICENSE) 开源；游戏内贴图遵循对应开源素材许可协议（已严格剔除非许可素材包）。
