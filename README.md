@@ -104,7 +104,6 @@ GTL-Infinity-Industry-GitHub/
 
 # 开源协议与第三方素材版权说明 (ASSETS NOTICE)
 
-> 语言 / Language：**简体中文** | [日本語 (ASSETS_NOTICE_ja.md)](ASSETS_NOTICE_ja.md)
 
 本项目（**GTL 无限工业 / GTL Infinity Industry**）为非商业学习与课程展示用独立工业仿真作品。为清晰区分**原创代码**与**第三方引用素材/配方数据**的权利归属，现将全部许可协议与素材来源逐项列明如下。
 
